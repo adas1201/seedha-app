@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Seedha">
-<meta name="theme-color" content="#111614"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Seedha Gurugram</title>
+<meta name="theme-color" content="#111614"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><style>html{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Seedha Gurugram</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -367,6 +367,32 @@ details.more[open]{padding-bottom:10px}
 .v3d button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 @media (max-width:400px){ .brand .zero{display:none} .stat .v{font-size:13.5px} .bar-row{grid-template-columns:92px minmax(0,1fr) 84px} }
 @media (prefers-reduced-motion:reduce){ .sheet,.lbl{transition:none} .modal-card{animation:none} }
+/* ---------- phone: full screen ---------- */
+@media (max-width:600px){
+  :root{padding:0!important}
+  html,body{height:100%;overflow:hidden}
+  body{padding:0!important}
+  .shell{height:100%;gap:0;max-width:none}
+  .app{max-width:none;height:100%;border:0;border-radius:0;box-shadow:none}
+  .topbar{padding-top:calc(4px + env(safe-area-inset-top, 0px));padding-bottom:8px;padding-left:max(14px, env(safe-area-inset-left, 0px));padding-right:max(14px, env(safe-area-inset-right, 0px));gap:6px}
+  .brandrow .pill{height:28px}
+  .layers button{padding:5px 11px}
+  .layers,.dests{margin:0 calc(-1 * max(14px, env(safe-area-inset-left, 0px)));padding:0 max(14px, env(safe-area-inset-left, 0px))}
+  .search input{font-size:16px;height:38px}
+  .search svg{top:11px}
+  .sheet{height:calc(100% - 72px - env(safe-area-inset-top, 0px))}
+  .sheet-body{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+  .tabs{padding:2px 4px calc(2px + env(safe-area-inset-bottom, 0px))}
+  .tabs button{padding:3px 0;gap:1px;font-size:10.5px}
+  .tabs svg{width:20px;height:20px}
+  .welcome{padding:calc(24px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px))}
+  .modal-card{padding-bottom:calc(18px + env(safe-area-inset-bottom, 0px))}
+  .legend{left:12px}
+  .ctrl{right:10px}
+  .ctrl button{width:36px;height:36px}
+  .brand{font-size:19px}
+  .role button{padding:5px 10px}
+}
 </style>
 
 <div class="shell">
