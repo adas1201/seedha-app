@@ -1,0 +1,1802 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Seedha">
+<meta name="theme-color" content="#111614"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Seedha Gurugram</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one-screen phone app (real-geography 3D map + bottom sheet + tab bar); on wide screens a short concept note sits beside it. */
+:root{
+  --bg:#ECEFEA; --surface:#FBFCFA; --surface-2:#F3F5F1; --sunken:#E3E7E1;
+  --ink:#1B2220; --ink-2:#56615C; --ink-3:#88928D; --line:#D6DBD4;
+  --accent:#8C5B2E; --accent-ink:#FFFFFF; --accent-soft:#F0E4D5;
+  --good:#2E7350; --good-soft:#DCEDE2; --warn:#8F6210; --warn-soft:#F4EAD2; --bad:#A6402F; --bad-soft:#F5DFDA;
+  --g-ground:#E6E9E3; --g-road:#FFFFFF; --g-road2:#F6F7F3; --g-tower:#F8F9F6; --g-mist:#E8ECE8; --g-sky:#E9EDE8; --g-outline:#9AA59E; --g-none:#E9ECE7;
+  --g-park:#BFD5B2; --g-golf:#CFE0BF; --g-reserve:#A9C49A; --g-rail:#A2A9A4;
+  --r0:#DDE3D9; --r1:#CDBE9C; --r2:#AE8350; --r3:#6C4325;
+  --a0:#CFE4DA; --a1:#D6CFAE; --a2:#B49674; --a3:#6E5C5A;
+  --gr0:#E1E7DA; --gr1:#AFCB9C; --gr2:#6C9F70; --gr3:#2E6446;
+  --s0:#DDE2E8; --s1:#AEC0D3; --s2:#6F90B2; --s3:#34587F;
+  --c0:#CFE6D9; --c1:#E3D7A8; --c2:#D09A6A; --c3:#A2463A;
+  --m-yellow:#D3A10F; --m-rapid:#3F7CB3; --m-airport:#D9792B; --m-blue:#2F5FB8; --m-magenta:#B0397E; --m-plan:#7A5BA6; --m-rrts:#B5473A;
+  --g-smog:#BDB39A;
+  --shadow:0 12px 32px rgba(27,34,32,.12);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --peek:196px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111614; --surface:#1A201E; --surface-2:#202826; --sunken:#0D1110;
+    --ink:#E6EBE7; --ink-2:#A2ACA7; --ink-3:#6F7974; --line:#2C3532;
+    --accent:#D4A36F; --accent-ink:#1A120A; --accent-soft:#3A2C1E;
+    --good:#7CC49C; --good-soft:#1C3227; --warn:#E0B35A; --warn-soft:#382D16; --bad:#E58B7A; --bad-soft:#3D231F;
+    --g-ground:#1A201E; --g-road:#3B4843; --g-road2:#2C3632; --g-tower:#D5DBD6; --g-mist:#28302D; --g-sky:#141917; --g-outline:#55615B; --g-none:#222927;
+    --g-park:#2C4430; --g-golf:#324A33; --g-reserve:#28402B; --g-rail:#55605A;
+    --r0:#2D3633; --r1:#5F533F; --r2:#9E7444; --r3:#E3B077;
+    --a0:#244036; --a1:#4E4A36; --a2:#80664A; --a3:#C9B1A8;
+    --gr0:#2A332C; --gr1:#3D5E3E; --gr2:#5E9468; --gr3:#9FD3A6;
+    --s0:#2A313A; --s1:#3B5370; --s2:#5E86B0; --s3:#A9C6E6;
+    --c0:#24453A; --c1:#5C5532; --c2:#9A6A43; --c3:#E58B7A;
+    --m-yellow:#E5BC45; --m-rapid:#6FA7DA; --m-airport:#EE9A55; --m-blue:#6F95E0; --m-magenta:#DA74B0; --m-plan:#A98BD6; --m-rrts:#E0796A;
+    --g-smog:#6A624F;
+    --shadow:0 12px 32px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111614; --surface:#1A201E; --surface-2:#202826; --sunken:#0D1110;
+  --ink:#E6EBE7; --ink-2:#A2ACA7; --ink-3:#6F7974; --line:#2C3532;
+  --accent:#D4A36F; --accent-ink:#1A120A; --accent-soft:#3A2C1E;
+  --good:#7CC49C; --good-soft:#1C3227; --warn:#E0B35A; --warn-soft:#382D16; --bad:#E58B7A; --bad-soft:#3D231F;
+  --g-ground:#1A201E; --g-road:#3B4843; --g-road2:#2C3632; --g-tower:#D5DBD6; --g-mist:#28302D; --g-sky:#141917; --g-outline:#55615B; --g-none:#222927;
+  --g-park:#2C4430; --g-golf:#324A33; --g-reserve:#28402B; --g-rail:#55605A;
+  --r0:#2D3633; --r1:#5F533F; --r2:#9E7444; --r3:#E3B077;
+  --a0:#244036; --a1:#4E4A36; --a2:#80664A; --a3:#C9B1A8;
+  --gr0:#2A332C; --gr1:#3D5E3E; --gr2:#5E9468; --gr3:#9FD3A6;
+  --s0:#2A313A; --s1:#3B5370; --s2:#5E86B0; --s3:#A9C6E6;
+  --c0:#24453A; --c1:#5C5532; --c2:#9A6A43; --c3:#E58B7A;
+  --m-yellow:#E5BC45; --m-rapid:#6FA7DA; --m-airport:#EE9A55; --m-blue:#6F95E0; --m-magenta:#DA74B0; --m-plan:#A98BD6; --m-rrts:#E0796A;
+  --g-smog:#6A624F;
+  --shadow:0 12px 32px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:14px; line-height:1.45;
+  padding-block:12px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+.shell{height:100%;display:grid;grid-template-columns:minmax(0,1fr);max-width:1180px;margin:0 auto;gap:56px}
+.story{display:none}
+@media (min-width:1040px){
+  .shell{grid-template-columns:minmax(0,1fr) 440px;align-items:center}
+  .story{display:block;max-width:520px;justify-self:end}
+}
+.story .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.story h1{font-family:var(--f-display);font-weight:600;font-size:54px;line-height:1;letter-spacing:-.03em;margin:14px 0 18px;text-wrap:balance}
+.story h1 em{font-style:normal;color:var(--accent)}
+.story p{color:var(--ink-2);font-size:15.5px;max-width:60ch;margin:0 0 18px}
+.story h2{font-family:var(--f-display);font-size:14px;font-weight:600;margin:22px 0 10px}
+.story ol{margin:0;padding-left:20px;color:var(--ink-2);display:grid;gap:7px;font-size:14px}
+.story ol b{color:var(--ink);font-weight:600}
+.story .fine{font-size:12.5px;color:var(--ink-3);margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.story .fine a{color:var(--ink-2)}
+
+/* ---------- App frame ---------- */
+.app{position:relative;height:100%;width:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.view{position:absolute;inset:0}
+.map{position:absolute;inset:0;background:var(--g-sky)}
+#gl{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#gl.dragging{cursor:grabbing}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-3);font-size:13px}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.labels > div{position:absolute;left:0;top:0;will-change:transform}
+.lbl{display:flex;flex-direction:column;align-items:center;font-size:10.5px;line-height:1.1;color:var(--ink);white-space:nowrap;transition:opacity .2s}
+.lbl b{font-family:var(--f-display);font-weight:600;font-size:10.5px}
+.lbl span{font-family:var(--f-mono);font-size:9.5px;color:var(--ink-2)}
+.lbl.sel b{background:var(--accent);color:var(--accent-ink);padding:2px 7px;border-radius:99px;font-size:11px}
+.lbl.dim{opacity:.25}
+.road-lbl{font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:600;white-space:nowrap}
+.choke{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:var(--bad);background:var(--bad-soft);border-radius:99px;padding:2px 8px 2px 5px;white-space:nowrap}
+.choke::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad)}
+.metro-lbl{font-size:9.5px;font-weight:600;white-space:nowrap;padding:2px 6px;border-radius:6px;background:var(--surface);border:1px solid var(--line)}
+.metro-lbl i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 10px;
+  font-size:12px;box-shadow:var(--shadow);white-space:nowrap;z-index:4}
+.tip b{font-family:var(--f-display);font-weight:600}
+
+.topbar{position:absolute;left:0;right:0;top:0;padding:12px 14px 16px;display:grid;gap:9px;z-index:5;
+  background:linear-gradient(var(--g-sky) 62%, transparent)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;min-width:0}
+.zero{font-family:var(--f-body);font-size:10.5px;font-weight:600;color:var(--good);background:var(--good-soft);padding:3px 8px;border-radius:99px;white-space:nowrap;letter-spacing:0}
+.search{position:relative}
+.search input{width:100%;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--surface);padding:0 14px 0 38px;outline:none}
+.search input:focus{border-color:var(--accent)}
+.search svg{position:absolute;left:12px;top:12px;color:var(--ink-3)}
+.results{position:absolute;left:0;right:0;top:44px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;z-index:8}
+.results button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:11px 14px;border:0;background:none;border-bottom:1px solid var(--line)}
+.results button:last-child{border-bottom:0}
+.results button:hover{background:var(--surface-2)}
+.results small{color:var(--ink-3)}
+.layers,.dests{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+.layers::-webkit-scrollbar,.dests::-webkit-scrollbar{display:none}
+.layers button,.dests button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.layers button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.layers .div{flex:none;width:1px;background:var(--line);margin:5px 2px}
+.dests button{padding:4px 10px;font-size:11.5px}
+.dests button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.seg{display:inline-flex;background:var(--sunken);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:6px 11px;border-radius:9px;font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+.sundial{position:relative;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:500;white-space:nowrap}
+.pill svg{color:var(--accent)}
+.sunpanel{position:absolute;right:0;top:40px;width:260px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;display:grid;gap:12px;z-index:9}
+.sunpanel .seg{width:100%}
+.sunpanel .seg button{flex:1}
+.sunpanel input[type=range]{width:100%;accent-color:var(--accent)}
+.sunread{font-size:12px;color:var(--ink-2)}
+.sunread b{color:var(--ink);font-weight:600}
+.check{display:flex;gap:8px;align-items:center;font-size:12.5px}
+.check input{accent-color:var(--accent)}
+
+.legend{position:absolute;left:14px;bottom:calc(var(--peek) + 12px);z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:11px;color:var(--ink-2);display:grid;gap:5px;min-width:160px;max-width:calc(100% - 120px)}
+.legend .bar{height:6px;border-radius:99px}
+.legend .ends{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:10.5px}
+.key{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10.5px}
+.key i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.key i.dash{background-image:linear-gradient(90deg,var(--m-plan) 60%,transparent 0)!important;background-size:5px 3px}
+.key i.dot{width:8px;height:8px;border-radius:50%}
+.srcpill{position:absolute;right:14px;bottom:calc(var(--peek) + 12px);z-index:3;font-size:10px;color:var(--ink-3);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:4px 9px;max-width:110px;text-align:center}
+
+/* ---------- Bottom sheet ---------- */
+.sheet{position:absolute;left:0;right:0;bottom:0;height:calc(100% - 84px);z-index:6;background:var(--surface);
+  border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.10);display:flex;flex-direction:column;
+  transform:translateY(calc(100% - var(--peek)));transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.sheet[data-state="open"]{transform:none}
+.handle{flex:none;height:24px;border:0;background:none;display:grid;place-items:center}
+.handle::before{content:"";width:40px;height:4px;border-radius:99px;background:var(--line)}
+.sheet-body{flex:1;overflow-y:auto;padding:0 16px 24px;overscroll-behavior:contain}
+.sh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sh-head h2{font-family:var(--f-display);font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.15;text-wrap:balance}
+.sh-head .sub{color:var(--ink-2);font-size:12.5px;margin-top:3px}
+.back{border:0;background:var(--surface-2);height:30px;padding:0 10px 0 6px;border-radius:99px;display:inline-flex;align-items:center;gap:2px;font-size:12.5px;color:var(--ink-2);margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.chip.good{background:var(--good-soft);color:var(--good)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.acc{background:var(--accent-soft);color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--surface-2);border-radius:14px;padding:9px 10px;min-width:0}
+.stat .k{font-size:10.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.stat .v{font-family:var(--f-mono);font-size:15px;font-weight:500;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .u{font-size:10.5px;color:var(--ink-3)}
+.stat .d{font-size:11.5px;color:var(--ink-2);margin-top:4px}
+.stat.hl{background:var(--accent-soft)}
+.stat.hl .v{color:var(--accent)}
+.live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.live .stat .v{font-size:14px;white-space:normal}
+.note{font-size:12.5px;color:var(--ink-2);margin:12px 0 0}
+.src{font-size:11px;color:var(--ink-3);margin-top:8px}
+.sec-title{font-family:var(--f-display);font-size:14px;font-weight:600;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec-title small{font-family:var(--f-body);font-weight:400;color:var(--ink-3);font-size:12px;text-align:right}
+.list{display:grid;gap:10px}
+.card{display:grid;gap:6px;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:12px 14px}
+button.card:hover{border-color:var(--ink-3)}
+.card .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card .t{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:-.01em}
+.card .m{font-size:12.5px;color:var(--ink-2)}
+.card .p{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+.empty{font-size:13px;color:var(--ink-3);padding:14px;border:1px dashed var(--line);border-radius:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 12px;font-size:12.5px}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.chips button small{color:var(--ink-3);margin-left:4px}
+table.rates{width:100%;border-collapse:collapse;font-size:13px}
+table.rates th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.rates td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.rates td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+table.rates th.n{text-align:right}
+table.rates tr[data-act]{cursor:pointer}
+table.rates tbody tr[data-act]:hover td{background:var(--surface-2)}
+table.rates .sub{font-size:11.5px;color:var(--ink-3)}
+.bars{display:grid;gap:9px}
+.bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:12.5px}
+.bar-row .track{height:8px;background:var(--sunken);border-radius:99px;overflow:hidden;position:relative}
+.bar-row .fill{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--ink-3)}
+.bar-row.acc .fill{background:var(--accent)}
+.bar-row .n{font-family:var(--f-mono);text-align:right;font-size:11.5px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{background:var(--surface);padding:10px 12px;min-width:0}
+.facts .k{font-size:11px;color:var(--ink-3)}
+.facts .v{font-weight:500;margin-top:1px}
+.bullets{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink-2);font-size:13px}
+.hero{border-radius:18px;background:var(--surface-2);overflow:hidden;margin-bottom:12px}
+.hero svg{display:block;width:100%;height:auto}
+.cta{position:sticky;bottom:-24px;margin:20px -16px -24px;padding:12px 16px 16px;background:linear-gradient(transparent,var(--surface) 30%);display:flex;gap:8px}
+.btn{flex:1;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn.small{flex:none;height:34px;padding:0 13px;font-size:12.5px;border-radius:11px}
+.btn.icon{flex:none;width:46px}
+.btn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.sunlink{display:flex;gap:12px;align-items:center;background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--ink)}
+.sunlink svg{flex:none;color:var(--accent)}
+.sunlink .btn{margin-left:auto}
+.gauge{position:relative;height:64px;margin:6px 4px 0}
+.gauge .track{position:absolute;left:0;right:0;top:28px;height:8px;border-radius:99px;background:var(--sunken)}
+.gauge .band{position:absolute;top:28px;height:8px;background:var(--good-soft);border:1px solid var(--good);border-radius:99px}
+.gauge .mk{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--ink-2);white-space:nowrap}
+.gauge .mk i{display:block;width:2px;height:16px;background:var(--ink-3);margin-top:8px}
+.gauge .mk.ask{top:auto;bottom:0;flex-direction:column-reverse;color:var(--accent);font-weight:600}
+.gauge .mk.ask i{width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--surface);margin:0 0 3px;box-shadow:0 0 0 1px var(--accent)}
+.verdict{border-radius:14px;padding:12px 14px;font-size:13px;margin-top:10px}
+.verdict b{font-family:var(--f-display);font-weight:600;display:block;font-size:15px;margin-bottom:2px}
+.verdict.good{background:var(--good-soft)} .verdict.good b{color:var(--good)}
+.verdict.warn{background:var(--warn-soft)} .verdict.warn b{color:var(--warn)}
+.verdict.bad{background:var(--bad-soft)} .verdict.bad b{color:var(--bad)}
+.costs{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.costs div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.costs div:last-child{border-bottom:0}
+.costs .num{white-space:nowrap}
+.costs .saved{background:var(--good-soft);color:var(--good);font-weight:600}
+.owner{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--f-display);font-weight:600;flex:none}
+.foot{font-size:11px;color:var(--ink-3);margin-top:14px}
+
+.page{overflow-y:auto;padding:22px 18px 30px;background:var(--surface)}
+.page h1{font-family:var(--f-display);font-size:26px;font-weight:600;letter-spacing:-.03em;margin:0 0 6px}
+.page .lead{color:var(--ink-2);margin:0 0 18px}
+.promise{display:grid;gap:12px}
+.promise div{border:1px solid var(--line);border-radius:16px;padding:14px}
+.promise h3{font-family:var(--f-display);font-size:15px;font-weight:600;margin:0 0 4px}
+.promise p{margin:0;color:var(--ink-2);font-size:13px}
+.money{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.money td{padding:9px 0;border-bottom:1px solid var(--line)}
+.money td:last-child{text-align:right;font-family:var(--f-mono)}
+
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--surface);padding:6px 4px 8px;position:relative;z-index:7}
+.tabs button{border:0;background:none;display:grid;justify-items:center;gap:3px;font-size:11px;color:var(--ink-3);padding:4px 0}
+.tabs button[aria-current="page"]{color:var(--ink)}
+.tabs button[aria-current="page"] svg{color:var(--accent)}
+.tabs .wrap{position:relative;display:inline-flex}
+.tabs .badge{position:absolute;left:16px;top:-3px;background:var(--accent);color:var(--accent-ink);font-size:9.5px;border-radius:99px;padding:0 5px;font-weight:600;font-style:normal}
+
+.modal{position:absolute;inset:0;z-index:20;background:rgba(10,14,12,.38);display:flex;align-items:flex-end}
+.modal-card{width:100%;background:var(--surface);border-radius:22px 22px 0 0;padding:18px 16px 18px;max-height:85%;overflow-y:auto;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.modal-card h3{font-family:var(--f-display);font-size:18px;font-weight:600;margin:0 0 4px;letter-spacing:-.02em}
+.modal-card p{color:var(--ink-2);margin:0 0 14px;font-size:13px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.slots button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;font-size:13px;text-align:center}
+.slots button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.slots small{display:block;font-size:10.5px;color:var(--ink-3)}
+.shield{display:flex;gap:10px;align-items:flex-start;background:var(--good-soft);border-radius:14px;padding:11px 12px;font-size:12.5px;color:var(--ink);margin-bottom:14px}
+.shield svg{flex:none;color:var(--good);margin-top:1px}
+textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;background:var(--surface);color:var(--ink);resize:vertical;margin-bottom:14px}
+.toast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:12px;font-size:13px;z-index:30;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.take{font-size:14.5px;line-height:1.5;color:var(--ink);margin:0 0 14px;max-width:60ch}
+.sh-head h2.big{font-size:27px;letter-spacing:-.03em}
+.stats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat .k{text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:500;color:var(--ink-2)}
+details.more{border-top:1px solid var(--line);margin-top:18px}
+details.more + details.more{margin-top:0}
+details.more summary{cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:14.5px;padding:13px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";color:var(--ink-3);font-size:20px;font-weight:400;line-height:1}
+details.more[open] summary::after{content:"–"}
+details.more[open]{padding-bottom:10px}
+.lbl span{display:none}
+.lbl.sel span{display:block}
+.lg-t{font-weight:600;color:var(--ink);font-size:11.5px}
+.legend .ends{font-family:var(--f-body)}
+.legend{min-width:150px;max-width:calc(100% - 76px);bottom:calc(var(--peek) + 18px)}
+.ctrl{position:absolute;right:12px;bottom:calc(var(--peek) + 12px);z-index:3;display:grid;gap:6px}
+.ctrl button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:19px;line-height:1;display:grid;place-items:center;color:var(--ink);padding:0}
+.ctrl button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.osm{position:absolute;left:14px;bottom:calc(var(--peek) + 3px);z-index:2;font-size:9px;color:var(--ink-3)}
+.layers button,.dests button,.chips button{border-radius:10px}
+.sec-title{font-size:15px}
+.welcome{position:absolute;inset:0;z-index:25;background:var(--surface);display:flex;align-items:center;padding:24px 20px;overflow-y:auto}
+.w-in{width:100%;display:grid;gap:14px;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+.w-brand{font-family:var(--f-display);font-weight:700;font-size:17px;color:var(--accent)}
+.welcome h1{font-family:var(--f-display);font-size:31px;line-height:1.08;letter-spacing:-.03em;margin:0 0 6px;font-weight:600;text-wrap:balance}
+.w-opts{display:grid;gap:10px}
+.w-opts button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
+.w-opts button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.w-opts b{font-family:var(--f-display);font-size:16.5px;font-weight:600}
+.w-opts span{font-size:13px;color:var(--ink-2)}
+.w-skip{border:0;background:none;color:var(--ink-3);font-size:13px;text-decoration:underline;justify-self:start;padding:6px 0}
+.who{font-size:12.5px;color:var(--ink-2);margin:0 0 10px}
+.who button{border:0;background:none;color:var(--accent);font-weight:600;padding:0 0 0 6px;font-size:12.5px}
+.ret-big{font-family:var(--f-display);font-size:36px;font-weight:600;letter-spacing:-.03em;color:var(--accent);line-height:1}
+.ret .spark{margin:0}
+/* ---------- roles ---------- */
+.app[data-role="dev"]{--accent:#2D6A6F;--accent-ink:#FFFFFF;--accent-soft:#DCEBEA}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .app[data-role="dev"]{--accent:#7CC7C1;--accent-ink:#0D1B1A;--accent-soft:#1B3332} }
+:root[data-theme="dark"] .app[data-role="dev"]{--accent:#7CC7C1;--accent-ink:#0D1B1A;--accent-soft:#1B3332}
+.role{display:inline-flex;background:var(--sunken);border-radius:99px;padding:3px;gap:2px}
+.role button{border:0;background:none;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.role button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{border-radius:16px;padding:12px;background:var(--accent-soft);min-width:0}
+.kpi .v{font-family:var(--f-display);font-size:24px;font-weight:600;letter-spacing:-.03em;color:var(--accent);line-height:1.1}
+.kpi .k{font-size:11.5px;color:var(--ink-2);margin-top:2px}
+.kpi .d{font-size:11px;color:var(--good);font-weight:600}
+.panel{border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.panel .k{font-size:12px;color:var(--ink-2)}
+.spark{width:100%;height:auto;display:block;margin-top:6px}
+.hbars{display:grid;gap:9px}
+.hbar{display:grid;grid-template-columns:78px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:12.5px;width:100%;border:0;background:none;padding:0;text-align:left}
+.hbar .track{height:10px;border-radius:99px;background:var(--sunken);overflow:hidden}
+.hbar .fill{height:100%;border-radius:99px;background:var(--accent)}
+.hbar .n{font-family:var(--f-mono);font-size:11.5px;text-align:right}
+.lead{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:12px}
+.lead .body{flex:1;min-width:0}
+.lead .t{font-weight:600}
+.lead .m{font-size:12.5px;color:var(--ink-2)}
+.lead .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.form{display:grid;gap:14px}
+.field label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:5px;font-weight:500}
+.field input,.field select{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 12px;color:var(--ink);font:inherit}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+.prefs{border-radius:18px;padding:14px;background:var(--accent-soft);display:grid;gap:10px}
+.prefs h3{margin:0;font-family:var(--f-display);font-size:16px;font-weight:600}
+.prefs .k{font-size:12px;color:var(--ink-2)}
+.prefs .chips{margin-top:0}
+.prefs .chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pick{display:flex;gap:12px;align-items:center}
+.rank{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:600;flex:none;font-size:13px}
+.v3d{display:flex;gap:4px;margin-top:2px}
+.v3d button{white-space:nowrap;flex:1;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 6px;font-size:10.5px;color:var(--ink-2)}
+.v3d button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+@media (max-width:400px){ .brand .zero{display:none} .stat .v{font-size:13.5px} .bar-row{grid-template-columns:92px minmax(0,1fr) 84px} }
+@media (prefers-reduced-motion:reduce){ .sheet,.lbl{transition:none} .modal-card{animation:none} }
+</style>
+
+<div class="shell">
+  <aside class="story" aria-label="About this prototype">
+    <div class="eyebrow">Prototype · Gurugram</div>
+    <h1>Seedha. Homes, <em>direct.</em></h1>
+    <p>Walk around the real Gurugram, see what homes actually cost, and talk straight to the builder or the owner. No broker in the middle, and nobody sells your phone number.</p>
+    <h2>Things to try</h2>
+    <ol>
+      <li><b>Drag</b> to move across the city. Tap any sector to read about it.</li>
+      <li>Tell it <b>what matters to you</b> and it picks sectors for you.</li>
+      <li>Open a project and tap <b>Watch the site</b> to see it being built.</li>
+      <li>Flip to <b>Developer</b> to see the builder's side.</li>
+    </ol>
+    <p class="fine">Circle rates are from the Haryana collector rate lists for 2026-27 (Tehsil Gurugram, Wazirabad, Kadipur, Harsaru, Manesar), read from the official PDFs; the Badshahpur list could not be downloaded, so Sohna Road and some SPR sectors show no rate yet. Market prices are ranges from 2026 listing reports and are estimates. Projects are from public reports; check each on HRERA. Air quality is a modelled estimate. Map data © OpenStreetMap contributors (ODbL). Owner listings are examples.</p>
+  </aside>
+
+  <main class="app" id="app">
+    <div class="stage">
+      <section class="view" id="view-explore" aria-label="Explore">
+        <div class="map" id="map">
+          <canvas id="gl" aria-label="3D map of Gurugram sectors. Drag to move, pinch or scroll to zoom, tap a sector to open it."></canvas>
+          <div class="labels" id="labels"></div>
+          <div class="tip" id="tip" hidden></div>
+          <div class="loading" id="loading">Loading the map of Gurugram…</div>
+        </div>
+
+        <header class="topbar">
+          <div class="brandrow">
+            <div class="brand">Seedha</div>
+            <div class="role" id="role" role="group" aria-label="View as">
+              <button data-role="buyer" aria-pressed="true">Buyer</button>
+              <button data-role="dev" aria-pressed="false">Developer</button>
+            </div>
+            <div class="sundial">
+              <button class="pill" id="sunBtn" aria-expanded="false" aria-controls="sunPanel">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                <span id="sunLbl">21 Jun · 10:00</span>
+              </button>
+              <div class="sunpanel" id="sunPanel" hidden>
+                <div class="seg" id="season" role="group" aria-label="Day of year">
+                  <button data-season="summer" aria-pressed="true">21 Jun</button>
+                  <button data-season="winter" aria-pressed="false">21 Dec</button>
+                </div>
+                <div>
+                  <label for="hour" class="sunread">Time of day, IST</label>
+                  <input type="range" id="hour" min="5.5" max="19.5" step="0.25" value="10">
+                </div>
+                <div class="sunread" id="sunRead"></div>
+                <label class="check"><input type="checkbox" id="smog"> Show smog by sector</label>
+              </div>
+            </div>
+          </div>
+          <div class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" autocomplete="off" placeholder="Ask: 3 BHK under 3 Cr near metro">
+            <div class="results" id="results" hidden></div>
+          </div>
+          <div class="layers" id="metric" role="group" aria-label="Colour the map by"></div>
+          <div class="dests" id="dests" role="group" aria-label="Commute to" hidden></div>
+        </header>
+
+        <div class="legend" id="legend" aria-live="polite"></div>
+        <div class="ctrl" role="group" aria-label="Map controls"><button data-act="cam" data-id="in" aria-label="Zoom in">+</button><button data-act="cam" data-id="out" aria-label="Zoom out">−</button><button data-act="cam" data-id="left" aria-label="Turn the map left">⟲</button><button data-act="cam" data-id="right" aria-label="Turn the map right">⟳</button><button data-act="cam" data-id="view" aria-pressed="false" aria-label="Show prices as columns" title="Price columns"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button></div><div class="osm">© OpenStreetMap</div>
+
+        <div class="sheet" id="sheet" data-state="peek">
+          <button class="handle" id="handle" aria-label="Expand or collapse details"></button>
+          <div class="sheet-body" id="sheetBody"></div>
+        </div>
+      </section>
+
+      <section class="view page" id="view-saved" hidden aria-label="Saved"></section>
+      <section class="view page" id="view-visits" hidden aria-label="Visits"></section>
+      <section class="view page" id="view-promise" hidden aria-label="Our promise">
+        <h1>The Seedha promise</h1>
+        <p class="lead">Five rules the product is built around.</p>
+        <div class="promise">
+          <div><h3>No brokers on the platform</h3><p>Developers list only after their HRERA registration is checked. Resale sellers list only after their sale deed or registry matches the flat. Anyone found re-listing someone else's flat is removed.</p></div>
+          <div><h3>Guides are paid a flat fee, never a commission</h3><p>A local Seedha guide can meet you with the keys and walk you through a home. They are paid the same for every visit, whichever home you choose and whatever you pay for it, and buyers rate them after each visit.</p></div>
+          <div><h3>Your number is never shared or sold</h3><p>You talk to owners and developers through masked chat and masked calls. You decide when to reveal your number, and to whom. Nobody gets a lead list.</p></div>
+          <div><h3>No paywall between you and an owner</h3><p>Browsing, price checks and contacting owners are free for buyers.</p></div>
+          <div><h3>Every price shown in context</h3><p>Each listing shows the official circle rate, the sector's market range and the ask, so you can see whether a quote is fair.</p></div>
+        </div>
+        <h2 class="sec-title" style="margin-top:24px">How Seedha makes money</h2>
+        <table class="money">
+          <tr><td>Developer project listing</td><td>Monthly plan</td></tr>
+          <tr><td>Owner resale listing, one time</td><td>₹4,999</td></tr>
+          <tr><td>Guide fee per visit, paid by the seller</td><td>₹499</td></tr>
+          <tr><td>Typical broker fee on a ₹4 Cr flat (1%)</td><td>₹4,00,000</td></tr>
+          <tr><td>Buyer</td><td>Free</td></tr>
+        </table>
+        <p class="foot">Listing prices in this table are illustrative.</p>
+      </section>
+
+      <section class="view page" id="view-leads" hidden aria-label="Leads"></section>
+      <section class="view page" id="view-devvisits" hidden aria-label="Visit requests"></section>
+      <section class="view page" id="view-post" hidden aria-label="Post a project"></section>
+      <div class="welcome" id="welcome" hidden></div>
+      <div class="modal" id="modal" hidden><div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div></div>
+      <div class="toast" id="toast" hidden role="status"></div>
+    </div>
+
+    <nav class="tabs" id="tabs" aria-label="Main"></nav>
+  </main>
+</div>
+
+<script src="three.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const D = Math.PI / 180;
+const fmt = n => Math.round(n).toLocaleString("en-IN");
+const inr = n => "₹" + fmt(n);
+const money = n => n >= 1e7 ? "₹" + (n / 1e7).toFixed(2).replace(/\.?0+$/, "") + " Cr" : "₹" + (n / 1e5).toFixed(1).replace(/\.0$/, "") + " L";
+const kfmt = n => "₹" + (n / 1000).toFixed(1) + "k";
+const pct = v => (v >= 0 ? "+" : "−") + Math.abs(Math.round(v * 100)) + "%";
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile = Math.min(screen.width, screen.height) < 600;
+
+/* =====================================================================
+   DATA
+   ===================================================================== */
+// Official collector (circle) rates for flats in licensed group housing, 2026-27, ₹ per sq ft.
+// Read from the Haryana collector rate lists w.e.f. 1 Apr 2026 (property.ulbharyana.gov.in).
+const CIRCLE = {};
+const setRate = (ids, v, src) => ids.forEach(i => CIRCLE[i] = {v, src});
+setRate(["1","2","3","3A","4","5","6","7","12","12A","13","14","15","16","17","21","22","22A","23","23A","38"], 11550, "Tehsil Gurugram list, 2026-27");
+setRate(["27","28","30","31","32","39","40","41","42","43","45","46","50","51","52","52A","53","54","55","56","57"], 10780, "Tehsil Wazirabad list, 2026-27");
+setRate(["58","59","60","61","62","63","63A","64","65","66","24","25","25A","26","26A"], 9900, "Tehsil Wazirabad list (Sec 58–63A and other areas), 2026-27");
+setRate(["9","9A","9B","10","10A","33","34","35","36","37","37A"], 7500, "Sub-tehsil Kadipur list, 2026-27");
+setRate(["71","72A","73","74","75","75A","99","100","101","102","102A","103"], 6000, "Sub-tehsil Kadipur list (Sec 71–75A, Sec 99–110), 2026-27");
+setRate(["37C","37D"], 6500, "Sub-tehsil Kadipur list, 2026-27");
+setRate(["104","105","106","107","108","109","110","110A","111","112","113","114","115"], 7700, "Tehsil Gurugram list (Sec 104–115), 2026-27. Kadipur's list gives ₹6,000 for Sec 99–110; the rate depends on the revenue estate.");
+setRate(["84","88","88A","89","89A"], 7000, "Sub-tehsil Harsaru list, 2026-27");
+setRate(["88B","89B","90","91","92","93","94","95","95A","99A"], 7500, "Sub-tehsil Harsaru list, 2026-27");
+setRate(["36A","76","77","78","79","80","81","81A","82","82A","83","85","86","87"], 7700, "Tehsil Manesar list, 2026-27");
+// Society-specific collector rates named in the Wazirabad list, 2026-27
+const SOCIETY = {
+  "42":[["DLF The Aralias, The Magnolias, The Camellias", 43340]],
+  "43":[["DLF The Icon", 20790]],
+  "54":[["DLF The Crest", 20790],["The Summit", 17180],["Sun City", 15620]],
+  "24":[["Ambience Caitriona, Ambience Lagoon", 18260]],
+  "63":[["Adani Samsara Vilasa", 16500]]
+};
+// Market prices: ₹/sq ft ranges. Sector rows come from 2026 reports; corridor rows are estimates.
+const MKT_CORR = {
+  dxp:[12000,18000,"Corridor estimate. Square Yards listings averaged about ₹13,600 in Sep 2026."],
+  gcr:[22000,32000,"Corridor estimate. New launches in Sector 53 are quoted at ₹27,000–32,000; older societies trade lower."],
+  gcer:[18000,45000,"Corridor range in 2026 rate guides."],
+  newg:[9000,14000,"Corridor estimate. Sector 80 launches are quoted at ₹12,700–13,500."],
+  spr:[15000,23000,"Corridor estimate based on recent SPR launches."],
+  sohna:[13000,20000,"Rough corridor estimate."],
+  cityc:[12000,18000,"Rough corridor estimate."],
+  old:[9000,14000,"Rough corridor estimate."],
+  cyber:[18000,26000,"Rough corridor estimate."]
+};
+const MKT_SEC = {
+  "102":[9000,13000,"Reports put resale near ₹10,400 in May 2026."],
+  "103":[9800,18000,"Mid-segment 3 BHK quoted at ₹9,800–10,200; new projects higher."],
+  "106":[9000,13000,"Sources conflict: one quotes ₹25,000–28,500."],
+  "113":[14000,16000,"2026 sector rate guide."],
+  "53":[27000,32000,"New launches such as Godrej Samaris and Tulip Monsella."],
+  "58":[40000,45000,"Oberoi Three Sixty North launch pricing."],
+  "63":[20700,24000,"TARC Ishva quoted near ₹20,700."],
+  "71":[17000,23000,"Lamborghini Residences: from ₹4.83 Cr for 2,100–2,800 sq ft."],
+  "80":[12700,13500,"Eldeco Terra & Sol and a Conscient pre-launch."],
+  "111":[14000,35000,"Wide spread; M3M Elie Saab is quoted near ₹35,000."]
+};
+const CORR = {
+  dxp:"Dwarka Expressway", gcr:"Golf Course Road", gcer:"Golf Course Extension Road", spr:"Southern Peripheral Road",
+  sohna:"Sohna Road", old:"Old Gurugram", cityc:"Central Gurugram", cyber:"Cyber City & MG Road", newg:"New Gurugram"
+};
+function corridorOf(id){
+  const n = parseInt(id, 10), suf = id.replace(/^\d+/, "");
+  if (["36A","36B","37C","37D","9B","99A"].includes(id) || (n >= 99 && n <= 115)) return "dxp";
+  if ([26,27,28,42,43,53,54,55,56].includes(n) || id === "52A" || id === "25A") return "gcr";
+  if (n >= 57 && n <= 66) return "gcer";
+  if ([18,19,20,24,25].includes(n)) return "cyber";
+  if ([47,48,49,50,51,52,67,68].includes(n) || (n === 33 && false)) return "sohna";
+  if ((n >= 69 && n <= 77) || id === "70A") return "spr";
+  if (n >= 78 && n <= 95) return "newg";
+  if ([29,30,31,32,38,39,40,41,44,45,46].includes(n)) return "cityc";
+  return "old";
+}
+const DEVS = {
+  dlf:"DLF", m3m:"M3M", sg:"Signature Global", whiteland:"Whiteland", godrej:"Godrej Properties", sobha:"Sobha",
+  oberoi:"Oberoi Realty", tarc:"TARC", eldeco:"Eldeco", ashiana:"Ashiana Housing", adani:"Adani Realty", krisumi:"Krisumi",
+  puri:"Puri Constructions", tribeca:"Tribeca & M3M", experion:"Experion", tata:"Tata Housing", elan:"Elan Group", smartworld:"Smartworld"
+};
+// Projects from public reports. "check" marks ones whose sector or details we have not confirmed.
+const PJ = (id, dev, name, sector, seg, status, facts, price, check) => ({id, dev, name, sector, seg, status, facts:facts||[], price:price||null, check:!!check});
+const PROJECTS = [
+  PJ("camellias","dlf","The Camellias","42","lux","Ready",["Society collector rate ₹43,340/sq ft (2026-27)","Golf Course Road, next to DLF Golf & Country Club"]),
+  PJ("aralias","dlf","The Aralias","42","lux","Ready",["Society collector rate ₹43,340/sq ft (2026-27)"]),
+  PJ("magnolias","dlf","The Magnolias","42","lux","Ready",["Society collector rate ₹43,340/sq ft (2026-27)"]),
+  PJ("dahlias","dlf","The Dahlias","42","lux","Under construction",["DLF Phase 5, Golf Course Road","17 acres, about 420 apartments and penthouses","Launched 2025; reports of ₹11,816 Cr sold"],null,true),
+  PJ("crest","dlf","The Crest","54","lux","Ready",["Society collector rate ₹20,790/sq ft (2026-27)"]),
+  PJ("icon","dlf","The Icon","43","lux","Ready",["Society collector rate ₹20,790/sq ft (2026-27)"]),
+  PJ("arbour","dlf","The Arbour","63","lux","Under construction",["Golf Course Extension Road"]),
+  PJ("privana","dlf","Privana","76","prem","Under construction",["Sectors 76–77, Southern Peripheral Road"],null,true),
+  PJ("golfhills","m3m","Golf Hills","79","prem","Under construction",["New Gurugram, near NH-48"],null,true),
+  PJ("golfestate","m3m","Golf Estate","65","lux","Ready",["Golf Course Extension Road"]),
+  PJ("crown","m3m","Crown","111","prem","Under construction",["Dwarka Expressway"]),
+  PJ("capital","m3m","Capital","113","prem","Under construction",["Dwarka Expressway"]),
+  PJ("mansion","m3m","Mansion","113","lux","Under construction",["Dwarka Expressway"]),
+  PJ("eliesaab","m3m","Elie Saab","111","lux","Under construction",["Fashion-branded residences"],{text:"From ₹12 Cr", psf:[35000,35000]}),
+  PJ("lamborghini","sg","Tonino Lamborghini Residences","71","lux","Under construction",["12.4 acres, 812 homes","3, 4 and 4.5 BHK","Phase 1 reported sold out"],{text:"From ₹4.83 Cr · 2,100–2,800 sq ft", psf:[17250,23000]}),
+  PJ("titanium","sg","Titanium SPR","71","prem","Under construction",["Southern Peripheral Road"]),
+  PJ("cloverdale","sg","Cloverdale SPR","71","prem","Under construction",["Southern Peripheral Road"],null,true),
+  PJ("deluxe","sg","De-Luxe DXP","37D","mid","Under construction",["Dwarka Expressway"]),
+  PJ("sarvam","sg","Sarvam","37D","prem","Under construction",["Added from your site visit: arrival promenade, fountains, parametric façade"],null,true),
+  PJ("twintower","sg","Twin Tower DXP","84","prem","Under construction",["Dwarka Expressway side"],null,true),
+  PJ("westin","whiteland","The Westin Residences","103","lux","Under construction",["Branded residences on Dwarka Expressway"]),
+  PJ("aspen","whiteland","The Aspen","76","prem","Under construction",["Southern Peripheral Road"],null,true),
+  PJ("blissville","whiteland","Blissville","76","prem","Under construction",["Southern Peripheral Road"],null,true),
+  PJ("samaris","godrej","Godrej Samaris","53","lux","Under construction",["3 and 4 BHK, 2,935–3,723 sq ft","Golf Course Road"],{text:"Listings from ₹9.39 Cr (one source says ₹4.83 Cr)", psf:[27000,32000]}),
+  PJ("aristocrat","godrej","Godrej Aristocrat","49","prem","Under construction",["Sohna Road"]),
+  PJ("meridien","godrej","Godrej Meridien","106","prem","Ready",["Dwarka Expressway"]),
+  PJ("zenith","godrej","Godrej Zenith","89","mid","Under construction",["New Gurugram"]),
+  PJ("sobhacity","sobha","Sobha City","108","prem","Ready",["Dwarka Expressway"]),
+  PJ("altus","sobha","Sobha Altus","106","prem","Under construction",["Up to ₹8.77 Cr reported"]),
+  PJ("crescent","sobha","Sobha Crescent","63","lux","Under construction",["Sector 63A, Golf Course Extension Road"]),
+  PJ("threesixty","oberoi","Three Sixty North","58","lux","Under construction",["Oberoi Realty's Gurugram launch","Golf Course Extension Road"],{text:"₹40,000–45,000 per sq ft at launch", psf:[40000,45000]}),
+  PJ("ishva","tarc","TARC Ishva","63","lux","Under construction",["Sector 63A"],{text:"About ₹20,700 per sq ft", psf:[20700,20700]}),
+  PJ("terrasol","eldeco","Eldeco Terra & Sol","80","mid","Under construction",["3 and 3.5 BHK, 2,150–2,450 sq ft","Near Manesar and NH-48"],{text:"From ₹2.90 Cr", psf:[11800,13500]}),
+  PJ("amarah","ashiana","Ashiana Amarah","93","mid","Under construction",["Ashiana's Gurugram project"],null,true),
+  PJ("samsara","adani","Samsara Vilasa","63","lux","Ready",["Society collector rate ₹16,500/sq ft (2026-27)"]),
+  PJ("waterfall","krisumi","Waterfall Residences","36A","prem","Under construction",["Dwarka Expressway"]),
+  PJ("emeraldbay","puri","Emerald Bay","104","prem","Ready",["Dwarka Expressway"]),
+  PJ("trump","tribeca","Trump Towers","65","lux","Ready",["Golf Course Extension Road"]),
+  PJ("trumpres","smartworld","Trump Residences","69","lux","Under construction",["By Smartworld and Tribeca","298 homes priced at ₹8 to 15 crore"]),
+  PJ("windchants","experion","Windchants","112","prem","Ready",["Dwarka Expressway"]),
+  PJ("primanti","tata","Primanti","72","prem","Ready",["Southern Peripheral Road"]),
+  PJ("presidential","elan","The Presidential","106","lux","Under construction",["Dwarka Expressway"]),
+  PJ("onedxp","smartworld","One DXP","113","prem","Under construction",["Dwarka Expressway"])
+];
+const PRJ = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
+// Launch records, as announced by the developers and reported in the press.
+const LAUNCHES = [
+  {name:"DLF Privana North", where:"Sectors 76–77", when:"2025", value:"₹11,000 Cr", line:"Sold out in about a week", id:"privana"},
+  {name:"DLF The Arbour", where:"Sector 63", when:"March 2023", value:"₹8,000 Cr", line:"1,137 flats sold in three days, before the formal launch", id:"arbour"},
+  {name:"DLF Privana South", where:"Sectors 76–77", when:"January 2024", value:"₹7,200 Cr", line:"1,113 flats sold in 72 hours, before the formal launch. One flat per buyer; about a quarter went to NRIs", id:"privana"},
+  {name:"DLF Privana West", where:"Sectors 76–77", when:"May 2024", value:"₹5,590 Cr", line:"795 flats sold in three days", id:"privana"},
+  {name:"Trump Residences", where:"Sector 69", when:"May 2025", value:"₹3,250 Cr", line:"All 298 homes taken on launch day", id:"trumpres"},
+  {name:"Godrej Zenith", where:"Sector 89", when:"April 2024", value:"₹3,000 Cr", line:"Over 1,050 homes sold within three days of launch", id:"zenith"},
+  {name:"Godrej Aristocrat", where:"Sector 49", when:"2024", value:"₹2,875 Cr", line:"Sales reported by Godrej; how long it took is not stated", id:"aristocrat"},
+  {name:"Tonino Lamborghini Residences", where:"Sector 71", when:"2026", value:"₹2,000 Cr", line:"Phase 1 reported sold out", id:"lamborghini"},
+  {name:"M3M Gurgaon International City", where:"Gurugram", when:"February 2026", value:"₹2,000 Cr", line:"Phase 1 sold out within three days", id:null},
+  {name:"Birla Pravaah", where:"Gurugram", when:"2025", value:"₹1,800 Cr", line:"492 flats sold within 24 hours", id:null},
+  {name:"M3M Capital", where:"Sector 113", when:"February 2022", value:"₹800 Cr", line:"Booked in the first three days", id:"capital"}
+];
+PRJ.zenith.sold = "Over 1,050 homes sold within three days of launch in April 2024.";
+PRJ.capital.sold = "About ₹800 crore of flats were booked in the first three days, in February 2022.";
+PRJ.arbour.sold = "All 1,137 flats sold in three days in March 2023, before the formal launch.";
+PRJ.arbour.launch = {when:"March 2023", psf:17700, now:[24500, 26750]};
+PRJ.privana.sold = "All three phases sold out within days of launch in 2024 and 2025.";
+PRJ.lamborghini.sold = "Phase 1 is reported sold out.";
+PRJ.trumpres.sold = "All 298 homes were taken on launch day in May 2025.";
+function launchesBlock(){
+  return '<div class="list">' + LAUNCHES.map(l => '<' + (l.id ? 'button data-act="project" data-id="' + l.id + '"' : 'div') + ' class="card"><div class="row"><span class="t">' + l.name + '</span><span class="p">' + l.value + '</span></div><div class="m">' + l.where + ' · ' + l.when + '</div><div class="m">' + l.line + '</div></' + (l.id ? 'button' : 'div') + '>').join("") +
+    '</div><p class="src">These are the developers\u2019 own announcements, as reported in the press. A fast sell-out shows strong demand. It also includes investors who plan to resell, so it does not prove prices will keep rising.</p>';
+}
+// Example owner listings for the prototype (society names invented).
+const LISTINGS = [
+  {id:"l1", sector:"109", bhk:"3 BHK", society:"Example: Palm Terraces", sup:1900, carpet:1380, floor:"12 of 25", facing:"East, faces the central park", age:4, oc:2022, ask:29500000, owner:"Rohit"},
+  {id:"l2", sector:"54", bhk:"4 BHK", society:"Example: Ridge Court", sup:3250, carpet:2400, floor:"18 of 30", facing:"North-east, golf course view", age:12, oc:2014, ask:99000000, owner:"Meera"},
+  {id:"l3", sector:"50", bhk:"3 BHK", society:"Example: Sona Greens", sup:1750, carpet:1290, floor:"8 of 18", facing:"West, road-facing", age:9, oc:2017, ask:29000000, owner:"Arjun"},
+  {id:"l4", sector:"82", bhk:"2 BHK", society:"Example: Kesari Homes", sup:1250, carpet:910, floor:"6 of 20", facing:"East", age:6, oc:2020, ask:14200000, owner:"Pooja"},
+  {id:"l5", sector:"71", bhk:"3 BHK", society:"Example: Indus Heights", sup:1640, carpet:1200, floor:"15 of 22", facing:"South, pool view", age:7, oc:2019, ask:31500000, owner:"Vikram"},
+  {id:"l6", sector:"104", bhk:"3 BHK", society:"Example: Cedar Walk", sup:1820, carpet:1340, floor:"10 of 24", facing:"North", age:3, oc:2023, ask:25800000, owner:"Sana"}
+];
+const LST = Object.fromEntries(LISTINGS.map(l => [l.id, l]));
+// Traffic choke points (approximate locations) and typical extra minutes at 9 am (estimates).
+const CHOKES_LL = [
+  ["IFFCO Chowk",28.4723,77.0724,10],["Rajiv Chowk",28.4436,77.0424,12],["Hero Honda Chowk",28.4296,77.0150,12],
+  ["Subhash Chowk",28.4228,77.0414,9],["Vatika Chowk",28.4020,77.0420,8],["Sector 45 / Millennium City Centre",28.4560,77.0705,7],
+  ["GCR × GC Ext Road",28.4200,77.1040,7],["Kherki Daula toll",28.3958,76.9822,9],["Shankar Chowk",28.5030,77.0930,8]
+];
+const DEST_LL = [
+  ["cyber","Cyber City",28.4950,77.0890],["gcr","Golf Course Rd offices",28.4574,77.0970],["udyog","Udyog Vihar",28.5050,77.0760],
+  ["rail","Gurugram Railway Stn",28.4891,77.0112],["air","IGI Airport T3",28.5565,77.0867]
+];
+// Planned lines, approximate alignments
+const PLANNED_LL = {
+  gmrl:{name:"New Gurugram Metro · phase 1, being built", stations:[["Millennium City Centre",28.4593,77.0727],["Sector 45",28.4449,77.0664],["Cyber Park",28.4365,77.0590],["Sector 47",28.4252,77.0475],["Subhash Chowk",28.4228,77.0414],["Sector 48",28.4105,77.0395],["Sector 72A",28.4233,77.0188],["Hero Honda Chowk",28.4296,77.0150],["Udyog Vihar Ph 6",28.4420,77.0060],["Sector 10",28.4540,77.0025],["Sector 37",28.4500,76.9950],["Basai Village",28.4610,76.9880],["Sector 9",28.4640,76.9990]]},
+  gmrl2:{name:"New Gurugram Metro · phase 2, approved", stations:[["Sector 9",28.4640,76.9990],["Sector 7",28.4672,77.0105],["Sector 4",28.4750,77.0104],["Sector 5",28.4804,77.0191],["Ashok Vihar",28.4880,77.0200],["Sector 3",28.4950,77.0215],["Bajghera Road",28.5010,77.0245],["Palam Vihar Extension",28.5075,77.0280],["Palam Vihar",28.5120,77.0360],["Sector 23A",28.5080,77.0470],["Sector 22",28.5063,77.0620],["Udyog Vihar Ph 4",28.5020,77.0760],["Udyog Vihar Ph 5",28.5005,77.0840],["Cyber City",28.4981,77.0893]]},
+  spur:{name:"Metro spur to Dwarka Expressway", stations:[["Basai Village",28.4610,76.9880],["Sector 101",28.4684,76.9804]]},
+  rrts:{name:"Namo Bharat RRTS (planned)", stations:[["Aerocity",28.5488,77.1208],["Udyog Vihar",28.5050,77.0800],["Sector 17",28.4758,77.0608],["Rajiv Chowk",28.4436,77.0424],["Kherki Daula",28.3958,76.9822],["Manesar",28.3600,76.9380]]}
+};
+const EXTRA = {"79":[28.3828,76.9690], "84":[28.4055,76.9655]};
+
+/* =====================================================================
+   STATE & THEME
+   ===================================================================== */
+const state = {metric:"market", dest:"cyber", season:"summer", hour:10, smog:false, sel:null, dev:null, saved:new Set(), visits:[],
+  role:"buyer", priceMode:"market", devAs:"sg", prefs:{focus:[], budget:null, done:false}, v3d:"buildings", tab:"explore", leadState:{}};
+try { const p = JSON.parse(localStorage.getItem("seedha-prefs") || "null"); if (p) state.prefs = p; } catch(e) {}
+const persistPrefs = () => { try { localStorage.setItem("seedha-prefs", JSON.stringify(state.prefs)); } catch(e) {} };
+try { state.intent = JSON.parse(localStorage.getItem("seedha-intent") || "null"); } catch(e) {}
+state.ret = {amt:1e7, year:2019, corr:"dxp"};
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Price history, rupees per sq ft: a = around 2019, b = latest reported.
+const GROWTH = {
+  dxp:{name:"Dwarka Expressway", a:5300, b:14200, src:"Anarock base selling prices: about ₹5,265 in late 2019, ₹14,180 in mid 2026"},
+  gcer:{name:"Golf Course Extension Road", a:8800, b:22000, src:"Savills new-launch rates: about ₹8,800 in 2019, ₹20,267 in 2024, near ₹22,000 now"},
+  spr:{name:"Southern Peripheral Road", a:7600, b:17000, src:"Magicbricks: about ₹7,600 in 2020, past ₹17,000 by late 2025"},
+  city:{name:"Gurugram on average", a:6150, b:11300, src:"Anarock city average: about ₹6,150 in early 2020, ₹11,300 in early 2025"}
+};
+const gFor = c => GROWTH[c] || GROWTH.city;
+const GW = {2019:0, 2020:.02, 2021:.1, 2022:.3, 2023:.55, 2024:.82, 2025:.95, 2026:1};
+const idx = (c, y) => { const g = gFor(c); return g.a * Math.pow(g.b / g.a, GW[y]); };
+const hashN = (str, mod) => { let h = 2166136261; for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) % mod; };
+const LAYERS = {price:"Price", air:"Air", green:"Parks", schools:"Schools", commute:"Commute", demand:"Demand"};
+const PRICE = ["circle","market","gap"], chipOf = m => PRICE.includes(m) ? "price" : m;
+const FOCUS = [["schools","Good schools"],["green","Parks nearby"],["food","Markets and dining"],["medical","Hospitals close"],["air","Cleaner air"],["commute","Short commute"],["gap","Value for money"]];
+const BUDGETS = [["b1","Under ₹2 Cr",0,2e7],["b2","₹2–5 Cr",2e7,5e7],["b3","₹5–10 Cr",5e7,1e8],["b4","₹10 Cr+",1e8,1e12]];
+try { const raw = localStorage.getItem("seedha-saved"); if (raw) JSON.parse(raw).forEach(x => state.saved.add(x)); } catch(e) {}
+const persistSaved = () => { try { localStorage.setItem("seedha-saved", JSON.stringify([...state.saved])); } catch(e) {} };
+let T = {};
+function readTokens(){
+  const cs = getComputedStyle(document.getElementById("app"));
+  ["surface","accent","ink","ink-3","bad","g-ground","g-road","g-road2","g-tower","g-mist","g-sky","g-outline","g-none","g-park","g-golf","g-reserve","g-rail","g-smog",
+   "m-yellow","m-rapid","m-airport","m-blue","m-magenta","m-plan","m-rrts"].forEach(k => T[k] = cs.getPropertyValue("--" + k).trim() || "#888");
+  ["r","a","gr","s","c"].forEach(p => [0,1,2,3].forEach(i => T[p+i] = cs.getPropertyValue("--" + p + i).trim() || "#888"));
+}
+readTokens();
+
+/* =====================================================================
+   SCENE SETUP
+   ===================================================================== */
+const mapEl = $("#map"), canvas = $("#gl"), labelsEl = $("#labels"), tip = $("#tip");
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true}); } catch(e) {}
+if (!renderer){ $("#loading").textContent = "The 3D map needs WebGL, which is turned off in this browser."; }
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 1, .1, 400);
+const hemi = new THREE.HemisphereLight(0xffffff, 0xbfc7bd, .62); scene.add(hemi);
+const sunL = new THREE.DirectionalLight(0xffffff, 1);
+sunL.castShadow = true; sunL.shadow.mapSize.set(mobile ? 2048 : 3072, mobile ? 2048 : 3072);
+Object.assign(sunL.shadow.camera, {left:-16, right:16, top:16, bottom:-16, near:1, far:120});
+sunL.shadow.bias = -.0005; sunL.shadow.normalBias = .02;
+scene.add(sunL, sunL.target);
+if (renderer){ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
+
+const MAT = {
+  ground:new THREE.MeshStandardMaterial({roughness:1}),
+  road1:new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),
+  road2:new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),
+  rail:new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),
+  park:new THREE.MeshLambertMaterial({side:THREE.DoubleSide}),
+  golf:new THREE.MeshLambertMaterial({side:THREE.DoubleSide}),
+  reserve:new THREE.MeshLambertMaterial({side:THREE.DoubleSide}),
+  tower:new THREE.MeshStandardMaterial({roughness:.5, metalness:.05}),
+  towerHi:new THREE.MeshStandardMaterial({roughness:.5, metalness:.05}),
+  outline:new THREE.LineBasicMaterial({transparent:true, opacity:.55})
+};
+const overlay = c => new THREE.MeshBasicMaterial({color:c, side:THREE.DoubleSide});
+const LINE_MATS = {yellow:overlay(0), rapid:overlay(0), airport:overlay(0), blue:overlay(0), magenta:overlay(0), gmrl:overlay(0), rrts:overlay(0), white:overlay(0)};
+LINE_MATS.gmrl2 = LINE_MATS.gmrl; LINE_MATS.spur = LINE_MATS.gmrl;
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200,200), MAT.ground);
+ground.rotation.x = -Math.PI/2; ground.position.y = -.01; ground.receiveShadow = true; scene.add(ground);
+
+function ribbonGeo(lines, w, y){
+  const pos = [], idx = []; let v = 0;
+  lines.forEach(l => { for (let i = 0; i < l.length - 1; i++){
+    const [ax,az] = l[i], [bx,bz] = l[i+1], dx = bx-ax, dz = bz-az, L = Math.hypot(dx,dz) || 1e-6;
+    const nx = -dz/L*w/2, nz = dx/L*w/2, ex = dx/L*w/2, ez = dz/L*w/2;
+    pos.push(ax+nx-ex,y,az+nz-ez, ax-nx-ex,y,az-nz-ez, bx+nx+ex,y,bz+nz+ez, bx-nx+ex,y,bz-nz+ez);
+    idx.push(v,v+1,v+2, v+1,v+3,v+2); v += 4;
+  }});
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); return g;
+}
+function dashify(line, on, off){
+  const out = []; let carry = 0, drawing = true, cur = [line[0]];
+  for (let i = 0; i < line.length - 1; i++){
+    const [ax,az] = line[i], [bx,bz] = line[i+1], L = Math.hypot(bx-ax, bz-az); let t = 0;
+    while (t < L){
+      const need = (drawing ? on : off) - carry, step = Math.min(need, L - t); t += step; carry += step;
+      const p = [ax + (bx-ax)*t/L, az + (bz-az)*t/L];
+      if (drawing) cur.push(p);
+      if (carry >= (drawing ? on : off) - 1e-9){ if (drawing){ out.push(cur); } else { cur = [p]; } drawing = !drawing; carry = 0; }
+    }
+  }
+  if (drawing && cur.length > 1) out.push(cur);
+  return out;
+}
+const shapeOf = (poly, cx, cz, k) => { const sh = new THREE.Shape(); poly.forEach(([x,z], i) => { const X = cx + (x-cx)*k, Z = cz + (z-cz)*k; i ? sh.lineTo(X, -Z) : sh.moveTo(X, -Z); }); return sh; };
+const hexPoly = (x, z, r) => [0,1,2,3,4,5].map(i => [x + r*Math.cos(i*Math.PI/3 + Math.PI/6), z + r*Math.sin(i*Math.PI/3 + Math.PI/6)]);
+
+MAT.pinStem = new THREE.MeshBasicMaterial({color:0x888888});
+MAT.bld = new THREE.MeshLambertMaterial({color:0xffffff, side:THREE.DoubleSide, vertexColors:true});
+MAT.bldSel = new THREE.MeshLambertMaterial({color:0xffffff, side:THREE.DoubleSide, vertexColors:true});
+MAT.bldDim = new THREE.MeshLambertMaterial({color:0xffffff, transparent:true, opacity:.22, side:THREE.DoubleSide, vertexColors:true});
+const pinStem = new THREE.CylinderGeometry(.008, .008, 1, 6); pinStem.translate(0, .5, 0);
+const pinHead = new THREE.SphereGeometry(.05, 16, 12);
+function addPin(s, p, k){
+  const a = k * 2.1 + .4, r = s.projects.length > 1 ? .55 : 0, x = Math.cos(a) * r, z = Math.sin(a) * r, h = .45 + (k % 3) * .08;
+  const stem = new THREE.Mesh(pinStem, MAT.pinStem); stem.scale.y = h; stem.position.set(x, 0, z);
+  const head = new THREE.Mesh(pinHead, MAT.tower); head.position.set(x, h, z); head.castShadow = true;
+  stem.userData = head.userData = {sector:s, project:p};
+  s.group.add(stem, head); p.meshes = [head]; pickables.push(head, stem);
+}
+let BLD = null; const BLD_VEX = 2; // vertical exaggeration so towers read at city scale
+let GEO = null, SECTORS = [], SEC = {}, CHOKES = [], DEST = [], PLANNED = {}, STATIONS = [];
+const pickables = [], metroGroup = new THREE.Group(), plannedGroup = new THREE.Group(), hazeGroup = new THREE.Group(), labelEls = [];
+scene.add(metroGroup, plannedGroup, hazeGroup);
+let toXZ = () => [0,0];
+
+const addLabel = (cls, html, x, y, z, when) => { const el = document.createElement("div"); el.className = cls; el.innerHTML = html; labelsEl.appendChild(el); const L = {el, x, y, z, when}; labelEls.push(L); return L; };
+
+function build(g){
+  GEO = g;
+  const {lat0, lon0, kx, kz} = g.proj;
+  toXZ = (lat, lon) => [(lon - lon0) * kx, -(lat - lat0) * kz];
+  CHOKES = CHOKES_LL.map(([name, la, lo, peak]) => { const [x,z] = toXZ(la, lo); return {name, x, z, peak}; });
+  DEST = DEST_LL.map(([id, name, la, lo]) => { const [x,z] = toXZ(la, lo); return {id, name, x, z}; });
+  Object.entries(PLANNED_LL).forEach(([k, l]) => PLANNED[k] = {name:l.name, stations:l.stations.map(([n, la, lo]) => { const [x,z] = toXZ(la, lo); return [n, x, z]; })});
+
+  // ---- parks, golf, reserves
+  g.parks.forEach(p => {
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(shapeOf(p.poly, 0, 0, 1)), p.k === "golf_course" ? MAT.golf : p.k === "nature_reserve" ? MAT.reserve : MAT.park);
+    m.rotation.x = -Math.PI/2; m.position.y = .0075; m.receiveShadow = true; scene.add(m);
+  });
+  // ---- roads & rail
+  const r1 = new THREE.Mesh(ribbonGeo([...g.roads.motorway, ...g.roads.trunk], .2, .012), MAT.road1);
+  const r2 = new THREE.Mesh(ribbonGeo(g.roads.primary, .11, .011), MAT.road1);
+  const r3 = new THREE.Mesh(ribbonGeo(g.roads.secondary, .055, .01), MAT.road2);
+  const rl = new THREE.Mesh(ribbonGeo(g.rail.flatMap(l => dashify(l, .18, .12)), .045, .013), MAT.rail);
+  scene.add(r1, r2, r3, rl);
+  const seenRoad = new Set();
+  g.roadLabels.forEach(r => {
+    const name = r.n.replace(/ (Underpass|Flyover)$/,"").replace("Mehrauli Gurgaon Road","Mehrauli-Gurgaon Road");
+    if (seenRoad.has(name) || /Najafgarh|Link to/.test(name)) return; seenRoad.add(name);
+    addLabel("road-lbl", name, r.x, .05, r.z, () => cam.radius < 34);
+  });
+  // ---- existing metro (OSM)
+  const byLine = {};
+  g.metro.forEach(m => (byLine[m.line] = byLine[m.line] || []).push(m.pts));
+  Object.entries(byLine).forEach(([k, lines]) => { if (!LINE_MATS[k]) return; const mesh = new THREE.Mesh(ribbonGeo(lines, .07, .03), LINE_MATS[k]); metroGroup.add(mesh); });
+  const stGeo = new THREE.CircleGeometry(.1, 20), stIn = new THREE.CircleGeometry(.055, 20);
+  g.stations.forEach(s => {
+    const line = /Rapid/i.test(s.net) ? "rapid" : /IR|Railway/i.test(s.net) ? null : /Airport|Aerocity|IGI|Dwarka Sector 21|Yashobhoomi/.test(s.n) ? "airport" : "yellow";
+    STATIONS.push({n:s.n, x:s.x, z:s.z, line:line || "rail", open:true});
+    if (!line) return;
+    const o = new THREE.Mesh(stGeo, LINE_MATS[line]); o.rotation.x = -Math.PI/2; o.position.set(s.x,.034,s.z);
+    const i = new THREE.Mesh(stIn, LINE_MATS.white); i.rotation.x = -Math.PI/2; i.position.set(s.x,.038,s.z);
+    metroGroup.add(o, i);
+  });
+  addLabel("metro-lbl", '<i style="background:var(--m-yellow)"></i>Yellow Line', 0, .08, 0, () => cam.radius < 30).pos = "yellow";
+  addLabel("metro-lbl", '<i style="background:var(--m-rapid)"></i>Rapid Metro', 0, .08, 0, () => cam.radius < 30).pos = "rapid";
+  labelEls.forEach(L => { if (L.pos === "yellow"){ const s = g.stations.find(x => /IFFCO/.test(x.n)); L.x = s.x + .3; L.z = s.z; } if (L.pos === "rapid"){ const s = g.stations.find(x => /53-54/.test(x.n)); L.x = s.x + .3; L.z = s.z; } });
+  // ---- planned lines
+  Object.entries(PLANNED).forEach(([k, l]) => {
+    const pts = l.stations.map(s => [s[1], s[2]]);
+    const mesh = new THREE.Mesh(ribbonGeo(dashify(pts, k === "gmrl" ? .5 : .22, k === "gmrl" ? .08 : .16), .07, .028), LINE_MATS[k]); plannedGroup.add(mesh);
+    l.stations.forEach(([n,x,z]) => { STATIONS.push({n, x, z, line:k, open:false}); const o = new THREE.Mesh(stGeo, LINE_MATS[k]); o.rotation.x = -Math.PI/2; o.scale.setScalar(.7); o.position.set(x,.032,z); plannedGroup.add(o); const i = new THREE.Mesh(stIn, LINE_MATS.white); i.rotation.x = -Math.PI/2; i.scale.setScalar(.7); i.position.set(x,.036,z); plannedGroup.add(i); });
+    if (k === "spur") return;
+    const mid = l.stations[Math.floor(l.stations.length * (k === "gmrl" ? .35 : .5))];
+    addLabel("metro-lbl", '<i style="background:var(--m-' + (k === "rrts" ? "rrts" : "plan") + ')"></i>' + l.name, mid[1] + .3, .08, mid[2], () => cam.radius < 30 && (k !== "rrts" || state.metric === "commute"));
+  });
+  CHOKES.forEach(c => addLabel("choke", c.name, c.x, .08, c.z, () => state.metric === "commute"));
+
+  // ---- sectors
+  const list = g.sectors.slice();
+  Object.entries(EXTRA).forEach(([id, [la, lo]]) => { if (!list.find(s => s.id === id)){ const [x,z] = toXZ(la, lo); list.push({id, poly:null, c:[x,z], g:0, park:"", pd:null, sc:0, hw:1.5, a:0}); } });
+  const hazeTex = (() => { const c = document.createElement("canvas"); c.width = 4; c.height = 64; const x = c.getContext("2d"); const gr = x.createLinearGradient(0,0,0,64); gr.addColorStop(0,"#000"); gr.addColorStop(.55,"#666"); gr.addColorStop(1,"#fff"); x.fillStyle = gr; x.fillRect(0,0,4,64); return new THREE.CanvasTexture(c); })();
+  const hazeGeo = new THREE.CylinderGeometry(1, 1, 1, 28, 1, true); hazeGeo.translate(0,.5,0);
+  list.forEach(raw => {
+    const s = Object.assign({}, raw);
+    s.label = raw.l || raw.c; s.md = s.md || 0; s.fd = s.fd || 0; s.sh = s.sh || 0;
+    s.corr = corridorOf(s.id);
+    const cr = CIRCLE[s.id]; s.circle = cr ? cr.v : null; s.circleSrc = cr ? cr.src : null;
+    const mk = MKT_SEC[s.id] || MKT_CORR[s.corr]; s.mRange = [mk[0], mk[1]]; s.mSrc = mk[2]; s.mSector = !!MKT_SEC[s.id];
+    s.market = (mk[0] + mk[1]) / 2;
+    s.gap = s.circle ? s.market / s.circle - 1 : null;
+    s.society = SOCIETY[s.id] || [];
+    // modelled air quality: highway proximity and construction push it up; green cover and the Aravallis pull it down
+    const [lx, lz] = s.label;
+    let f = 1 + (s.hw < .5 ? .08 : s.hw < 1.2 ? .04 : 0) + (["dxp","newg","spr"].includes(s.corr) ? .05 : 0) - Math.min(.12, s.g * .012) - (lx > 5 && lz > -4 ? .05 : 0);
+    s.aqiW = Math.round(318 * f); s.aqiS = Math.round(142 * f);
+    s.projects = PROJECTS.filter(p => p.sector === s.id);
+    s.listings = LISTINGS.filter(l => l.sector === s.id);
+    const poly = raw.poly || hexPoly(lx, lz, .5);
+    const [cx, cz] = raw.poly ? raw.c : [lx, lz];
+    s.mat = new THREE.MeshStandardMaterial({roughness:.82, metalness:0});
+    s.mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shapeOf(poly, cx, cz, .94), {depth:1, bevelEnabled:false}), s.mat);
+    s.mesh.rotation.x = -Math.PI/2; s.mesh.castShadow = true; s.mesh.receiveShadow = true; s.mesh.userData.sector = s;
+    const ol = poly.map(([x,z]) => new THREE.Vector3(cx + (x-cx)*.94, 0, cz + (z-cz)*.94));
+    s.outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ol), MAT.outline);
+    s.cur = .05; s.h = .05;
+    s.group = new THREE.Group(); s.group.position.set(lx, 0, lz);
+    scene.add(s.mesh, s.outline, s.group); pickables.push(s.mesh);
+    // project pins (location markers, not building models)
+    s.projects.forEach((p, k) => addPin(s, p, k));
+    // smog column
+    const rad = raw.a ? Math.max(.35, Math.sqrt(raw.a / Math.PI) * .85) : .45;
+    s.hazeMat = new THREE.MeshBasicMaterial({transparent:true, depthWrite:false, alphaMap:hazeTex, side:THREE.DoubleSide});
+    s.haze = new THREE.Mesh(hazeGeo, s.hazeMat); s.haze.position.set(lx, 0, lz); s.haze.scale.set(rad, 1, rad); s.haze.visible = false; hazeGroup.add(s.haze);
+    // label
+    s.lbl = addLabel("lbl", "<b>" + s.id + "</b><span></span>", lx, 0, lz, null); s.lbl.sector = s; s.valEl = s.lbl.el.querySelector("span");
+    SECTORS.push(s); SEC[s.id] = s;
+  });
+  // routes
+  SECTORS.forEach(s => { s.route = {}; DEST.forEach(d => s.route[d.id] = route(s, d)); });
+  $("#loading").hidden = true;
+  $("#dests").innerHTML = DEST.map(d => '<button data-dest="' + d.id + '" aria-pressed="' + (d.id === state.dest) + '">' + d.name + '</button>').join("");
+  SECTORS.forEach(s => { s.demand = 18 + hashN("d" + s.id, 55) + ({dxp:34, gcer:28, spr:22, gcr:16, newg:12, sohna:10}[s.corr] || 0) + s.projects.length * 6; });
+  renderLayers(); renderTabs(); applyTheme(); updateSun(); render(); badges();
+  if (!state.intent) openWelcome(1); else applyIntent(true);
+  fetch("buildings.json").then(r => r.ok ? r.json() : null).then(d => { if (d) buildBuildings(d); }).catch(err => console.warn("buildings", err));
+}
+function buildBuildings(d){
+  const bySector = new Map();
+  const idx = Object.fromEntries(d.s.map((id, i) => [i, SEC[id]]));
+  let count = 0;
+  d.b.forEach((rec, bi) => {
+    const s = rec[0] >= 0 ? idx[rec[0]] : null, H = rec[1] / 1000 * BLD_VEX;
+    const pts = []; let x = 0, z = 0;
+    for (let i = 3; i < rec.length; i += 2){ x += rec[i]; z += rec[i+1]; pts.push(new THREE.Vector2(x / 1000, z / 1000)); }
+    if (pts.length < 3) return;
+    const key = s ? s.id : "_", acc = bySector.get(key) || {pos:[], nor:[], col:[]};
+    const tint = .8 + ((bi * 2654435761 >>> 0) % 1000) / 1000 * .2, warm = ((bi * 40503 >>> 0) % 100) / 100 * .06;
+    const tris = THREE.ShapeUtils.triangulateShape(pts, []);
+    tris.forEach(t => { [t[0], t[2], t[1]].forEach(i => { acc.pos.push(pts[i].x, H, pts[i].y); acc.nor.push(0, 1, 0); acc.col.push(tint * .86, tint * .86, tint * .88); }); });
+    for (let i = 0; i < pts.length; i++){
+      const a = pts[i], b = pts[(i + 1) % pts.length], dx = b.x - a.x, dz = b.y - a.y, L = Math.hypot(dx, dz) || 1e-9, nx = dz / L, nz = -dx / L;
+      acc.pos.push(a.x,0,a.y, b.x,0,b.y, b.x,H,b.y,  a.x,0,a.y, b.x,H,b.y, a.x,H,a.y);
+      for (let k = 0; k < 6; k++){ acc.nor.push(nx, 0, nz); const base = (k === 0 || k === 1 || k === 3) ? .8 : 1; acc.col.push(tint * base, tint * base * (1 - warm * .5), tint * base * (1 - warm)); }
+    }
+    count++;
+    bySector.set(key, acc);
+  });
+  BLD = {meshes:[], count, est:d.b.filter(r => r[2]).length, named:d.n};
+  bySector.forEach((acc, key) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(acc.pos, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(acc.nor, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(acc.col, 3));
+    g.computeBoundingSphere();
+    const m = new THREE.Mesh(g, MAT.bld); m.castShadow = true; m.receiveShadow = true;
+    m.userData.sector = key === "_" ? null : SEC[key];
+    if (m.userData.sector) m.userData.sector.bld = m; else BLD.outside = m;
+    scene.add(m); BLD.meshes.push(m);
+  });
+  colorSectors(); updateSun();
+}
+
+/* ---------- commute model ---------- */
+const segDist = (p, a, b) => { const dx = b.x-a.x, dz = b.z-a.z, L = dx*dx + dz*dz || 1e-9; let t = ((p.x-a.x)*dx + (p.z-a.z)*dz) / L; t = Math.max(0, Math.min(1, t)); return Math.hypot(p.x - a.x - t*dx, p.z - a.z - t*dz); };
+function route(s, d){
+  const o = {x:s.label[0], z:s.label[1]};
+  const km = Math.hypot(d.x - o.x, d.z - o.z) * 1.35;
+  const via = CHOKES.filter(c => segDist(c, o, d) < .9 && Math.hypot(c.x - o.x, c.z - o.z) > .4 && Math.hypot(c.x - d.x, c.z - d.z) > .4);
+  const fast = d.id === "air" && s.corr === "dxp";
+  const peak = km / (fast ? 32 : 19) * 60 + via.reduce((a, c) => a + c.peak, 0) + 4;
+  const off = km / (fast ? 45 : 34) * 60 + via.length * 2 + 3;
+  return {km, peak:Math.round(peak), off:Math.round(off), via};
+}
+
+/* =====================================================================
+   METRICS, COLOUR, LEGEND
+   ===================================================================== */
+const RAMP = {circle:"r", market:"r", gap:"r", air:"a", green:"gr", schools:"s", commute:"c", demand:"c"};
+function val(s, m){
+  m = m || state.metric;
+  if (m === "demand") return s.demand;
+  if (m === "food") return s.fd + s.sh;
+  if (m === "medical") return s.md;
+  if (m === "air") return state.season === "winter" ? s.aqiW : s.aqiS;
+  if (m === "commute") return s.route[state.dest].peak;
+  if (m === "green") return s.g;
+  if (m === "schools") return s.sc;
+  return s[m];
+}
+function range(){
+  if (state.metric === "air") return [50, 400];
+  if (state.metric === "green") return [0, 8];
+  const v = SECTORS.map(s => val(s)).filter(x => x != null);
+  return [Math.min(...v), Math.max(...v)];
+}
+function ramp(t){
+  const p = RAMP[state.metric], stops = [0,1,2,3].map(i => new THREE.Color(T[p+i]));
+  const x = Math.max(0, Math.min(1, t)) * 3, i = Math.min(2, Math.floor(x));
+  return stops[i].clone().lerp(stops[i+1], x - i);
+}
+function fmtMetric(v, m){
+  m = m || state.metric;
+  if (v == null) return "—";
+  if (m === "gap") return pct(v);
+  if (m === "air") return String(Math.round(v));
+  if (m === "green") return v.toFixed(v < 10 ? 1 : 0) + "%";
+  if (m === "schools" || m === "demand") return String(v);
+  if (m === "commute") return v + " min";
+  return kfmt(v);
+}
+const aqiCat = a => a <= 50 ? {label:"Good", cls:"good"} : a <= 100 ? {label:"Satisfactory", cls:"good"} : a <= 200 ? {label:"Moderate", cls:"warn"} : a <= 300 ? {label:"Poor", cls:"bad"} : a <= 400 ? {label:"Very poor", cls:"bad"} : {label:"Severe", cls:"bad"};
+function colorSectors(){
+  if (!SECTORS.length) return;
+  const [lo, hi] = range();
+  const devSectors = state.dev ? new Set(PROJECTS.filter(p => p.dev === state.dev).map(p => p.sector)) : null;
+  SECTORS.forEach(s => {
+    const v = val(s);
+    const flat = state.v3d === "buildings" && BLD;
+    if (v == null){ s.h = flat ? .004 : .04; s.mat.color.set(T["g-none"]); }
+    else { const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo || 1))); s.h = flat ? .004 : .08 + t * 1.25; s.mat.color.copy(ramp(t)); }
+    const isSel = state.sel === s, hl = devSectors && devSectors.has(s.id);
+    if (s.bld){ s.bld.visible = !!flat; s.bld.material = isSel || hl ? MAT.bldSel : devSectors ? MAT.bldDim : MAT.bld; }
+    s.mat.emissive = isSel || hl ? new THREE.Color(T.accent).multiplyScalar(isSel ? .3 : .22) : new THREE.Color(0);
+    const tr = !!devSectors && !hl;
+    if (s.mat.transparent !== tr){ s.mat.transparent = tr; s.mat.needsUpdate = true; }
+    s.mat.opacity = tr ? .35 : 1;
+    s.valEl.textContent = fmtMetric(v);
+    s.lbl.el.classList.toggle("sel", isSel);
+  });
+  const p = RAMP[state.metric], m = state.metric;
+  const names = {circle:"Government circle rate", market:"What flats sell for", gap:"Market price over the circle rate", air:(state.season === "winter" ? "Winter" : "Summer") + " air", green:"Parks nearby", schools:"Schools nearby", demand:"Where buyers are looking", commute:"Morning drive to " + DEST.find(d => d.id === state.dest).name};
+  const ends = {air:["cleaner","smoggier"], green:["few","plenty"], schools:["few","many"], demand:["quiet","busy"]}[m] || [fmtMetric(lo), fmtMetric(hi)];
+  let html = '<div class="lg-t">' + names[m] + '</div>';
+  if (PRICE.includes(m)) html += '<div class="v3d" role="group" aria-label="Which price">' + [["market","Market"],["circle","Govt rate"],["gap","Gap"]].map(([k, l]) => '<button data-act="pmode" data-id="' + k + '" aria-pressed="' + (k === m) + '">' + l + '</button>').join("") + '</div>';
+  html += '<div class="bar" style="background:linear-gradient(90deg,' + [0,1,2,3].map(i => T[p+i]).join(",") + ')"></div><div class="ends"><span>' + ends[0] + '</span><span>' + ends[1] + '</span></div>';
+  if (m === "commute") html += '<div class="key"><span><i class="dot" style="background:var(--bad)"></i>Usual jams</span></div>';
+  $("#legend").innerHTML = html;
+  plannedGroup.visible = true;
+}
+
+/* ---------- sun & smog ---------- */
+function sunPos(season, hour){
+  const lat = 28.46 * D, dec = (season === "summer" ? 23.44 : -23.44) * D, H = (hour - 12.35) * 15 * D;
+  const alt = Math.asin(Math.sin(lat)*Math.sin(dec) + Math.cos(lat)*Math.cos(dec)*Math.cos(H));
+  const az = Math.atan2(Math.sin(H), Math.cos(H)*Math.sin(lat) - Math.tan(dec)*Math.cos(lat));
+  return {alt, az, dir:new THREE.Vector3(-Math.sin(az)*Math.cos(alt), Math.sin(alt), Math.cos(az)*Math.cos(alt))};
+}
+const compass = deg => ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(((deg % 360) + 360) % 360 / 22.5) % 16];
+const hhmm = h => { const H = Math.floor(h), M = Math.round((h - H) * 60); return String(H).padStart(2,"0") + ":" + String(M).padStart(2,"0"); };
+function updateSun(){
+  const {alt, az, dir} = sunPos(state.season, state.hour), up = alt > 0;
+  const c = state.sel ? new THREE.Vector3(state.sel.label[0], 0, state.sel.label[1]) : cam.target.clone();
+  sunL.target.position.copy(c); sunL.position.copy(c).add(dir.clone().multiplyScalar(50));
+  sunL.color.copy(new THREE.Color(0xffd2a1).lerp(new THREE.Color(0xfffaf2), Math.min(1, Math.max(0, alt / (35*D)))));
+  sunL.intensity = up ? .35 + Math.sin(alt) * .85 : 0; sunL.castShadow = up;
+  hemi.intensity = up ? .52 + Math.sin(alt) * .2 : .34;
+  const avg = SECTORS.length ? SECTORS.reduce((a, s) => a + (state.season === "winter" ? s.aqiW : s.aqiS), 0) / SECTORS.length : 200;
+  SECTORS.forEach(s => {
+    const a = state.season === "winter" ? s.aqiW : s.aqiS;
+    s.haze.visible = state.smog; s.haze.scale.y = .5 + a / 400 * 3.4;
+    s.hazeMat.opacity = Math.min(.75, .08 + Math.max(0, a - 60) / 340 * .6);
+  });
+  if (state.smog){ scene.fog = new THREE.Fog(T["g-smog"], 8, 80 - avg / 6); sunL.intensity *= Math.max(.3, 1 - avg / 520); hemi.intensity += .05; }
+  else scene.fog = new THREE.Fog(T["g-sky"], 38, 130);
+  const bearing = 180 + az / D;
+  $("#sunLbl").textContent = (state.season === "summer" ? "21 Jun" : "21 Dec") + " · " + hhmm(state.hour);
+  const rise = state.season === "summer" ? "5:24 am" : "7:08 am", set = state.season === "summer" ? "7:21 pm" : "5:31 pm";
+  let html = up ? "Sun <b>" + Math.round(alt / D) + "°</b> up, from the <b>" + compass(bearing) + "</b>. Shadows fall to the " + compass(bearing + 180) + "." : "The sun is below the horizon.";
+  html += "<br>Sunrise " + rise + ", sunset " + set + ".";
+  if (state.smog){ const s = state.sel, a = s ? (state.season === "winter" ? s.aqiW : s.aqiS) : Math.round(avg), cat = aqiCat(a); html += "<br>" + (s ? "Sector " + s.id : "City average") + ": AQI about <b>" + a + "</b>, " + cat.label.toLowerCase() + " (modelled)."; }
+  $("#sunRead").innerHTML = html;
+}
+
+/* =====================================================================
+   CAMERA & INPUT
+   ===================================================================== */
+const cam = {target:new THREE.Vector3(-1, 0, -1), radius:mobile ? 36 : 32, theta:.3, phi:.88};
+const goal = {target:null, radius:null, theta:null};
+function placeCamera(){ const {target:t, radius:r, theta, phi} = cam; camera.position.set(t.x + r*Math.sin(phi)*Math.sin(theta), t.y + r*Math.cos(phi), t.z + r*Math.sin(phi)*Math.cos(theta)); camera.lookAt(t); }
+function flyTo(x, z, r){ goal.target = new THREE.Vector3(x, 0, z); goal.radius = r; if (reduced){ cam.target.copy(goal.target); cam.radius = r; goal.target = null; goal.radius = null; } }
+const pointers = new Map(); let down = null, lastPinch = null;
+const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function pick(cx, cy){
+  const rect = canvas.getBoundingClientRect();
+  ndc.set(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const hit = raycaster.intersectObjects(pickables, false)[0];
+  return hit ? hit.object.userData : null;
+}
+function pan(dx, dy){
+  const k = cam.radius * .0017, right = new THREE.Vector3(Math.cos(cam.theta), 0, -Math.sin(cam.theta)), fwd = new THREE.Vector3(-Math.sin(cam.theta), 0, -Math.cos(cam.theta));
+  cam.target.addScaledVector(right, -dx * k).addScaledVector(fwd, dy * k);
+  cam.target.x = Math.max(-14, Math.min(14, cam.target.x)); cam.target.z = Math.max(-13, Math.min(13, cam.target.z)); goal.target = null;
+}
+canvas.addEventListener("pointerdown", e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); if (pointers.size === 1) down = {x:e.clientX, y:e.clientY, moved:false, rot:e.button === 2 || e.shiftKey || e.ctrlKey}; lastPinch = null; canvas.classList.add("dragging"); tip.hidden = true; });
+canvas.addEventListener("pointermove", e => {
+  if (!pointers.has(e.pointerId)){ if (e.pointerType === "mouse") hover(e); return; }
+  const p = pointers.get(e.pointerId), dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+  if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) down.moved = true;
+  if (pointers.size === 1){ if (down && down.rot){ cam.theta -= dx * .006; cam.phi = Math.max(.25, Math.min(1.3, cam.phi - dy * .005)); goal.theta = null; } else pan(dx, dy); }
+  else if (pointers.size === 2){
+    const [a, b] = [...pointers.values()], dist = Math.hypot(a.x - b.x, a.y - b.y), mid = {x:(a.x + b.x)/2, y:(a.y + b.y)/2}, ang = Math.atan2(a.y - b.y, a.x - b.x);
+    if (lastPinch){ cam.radius = Math.max(3, Math.min(48, cam.radius * lastPinch.dist / dist)); let da = ang - lastPinch.ang; if (da > Math.PI) da -= 2*Math.PI; if (da < -Math.PI) da += 2*Math.PI; cam.theta += da; cam.phi = Math.max(.25, Math.min(1.3, cam.phi - (mid.y - lastPinch.mid.y) * .004)); goal.radius = null; goal.theta = null; }
+    lastPinch = {dist, mid, ang}; if (down) down.moved = true;
+  }
+});
+function endPointer(e){
+  if (!pointers.has(e.pointerId)) return;
+  pointers.delete(e.pointerId);
+  if (pointers.size === 0){
+    canvas.classList.remove("dragging");
+    if (down && !down.moved && e.type === "pointerup"){ const hit = pick(e.clientX, e.clientY); if (hit && hit.sector){ if (hit.project && state.sel === hit.sector) openProject(hit.project.id); else selectSector(hit.sector.id); } }
+    down = null;
+  }
+  lastPinch = null;
+}
+canvas.addEventListener("pointerup", endPointer); canvas.addEventListener("pointercancel", endPointer);
+canvas.addEventListener("contextmenu", e => e.preventDefault());
+canvas.addEventListener("wheel", e => { e.preventDefault(); cam.radius = Math.max(3, Math.min(48, cam.radius * (1 + e.deltaY * .0012))); goal.radius = null; }, {passive:false});
+function hover(e){
+  const hit = pick(e.clientX, e.clientY), s = hit && hit.sector;
+  if (!s){ tip.hidden = true; canvas.style.cursor = ""; return; }
+  canvas.style.cursor = "pointer";
+  const r = mapEl.getBoundingClientRect();
+  tip.innerHTML = "<b>Sector " + s.id + "</b> · " + CORR[s.corr] + "<br><span class='num'>Circle " + (s.circle ? inr(s.circle) : "—") + " · Market " + kfmt(s.mRange[0]) + "–" + kfmt(s.mRange[1]) + "</span>" + (hit.project ? "<br>" + hit.project.name + " · " + DEVS[hit.project.dev] : "");
+  tip.style.left = Math.min(r.width - 240, e.clientX - r.left + 14) + "px"; tip.style.top = (e.clientY - r.top + 14) + "px"; tip.hidden = false;
+}
+canvas.addEventListener("pointerleave", () => { tip.hidden = true; });
+canvas.tabIndex = 0;
+canvas.addEventListener("keydown", e => { const k = e.key; if (k.startsWith("Arrow")){ e.preventDefault(); pan(k === "ArrowLeft" ? 60 : k === "ArrowRight" ? -60 : 0, k === "ArrowUp" ? 60 : k === "ArrowDown" ? -60 : 0); } else if (k === "+" || k === "=") goal.radius = Math.max(3, cam.radius * .7); else if (k === "-") goal.radius = Math.min(48, cam.radius * 1.4); else if (k === "q" || k === "e") goal.theta = cam.theta + (k === "q" ? .5 : -.5); });
+
+/* ---------- render loop ---------- */
+const v3 = new THREE.Vector3();
+function resize(){ const w = mapEl.clientWidth, h = mapEl.clientHeight; if (!renderer || !w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+function frame(ms){
+  if (SECTORS.length) animateSites((ms || 0) / 1000);
+  if (goal.target){ cam.target.lerp(goal.target, .09); if (cam.target.distanceTo(goal.target) < .02) goal.target = null; }
+  if (goal.radius){ cam.radius += (goal.radius - cam.radius) * .09; if (Math.abs(goal.radius - cam.radius) < .02) goal.radius = null; }
+  if (goal.theta != null){ cam.theta += (goal.theta - cam.theta) * .12; if (Math.abs(goal.theta - cam.theta) < .005) goal.theta = null; }
+  placeCamera();
+  const w = mapEl.clientWidth, h = mapEl.clientHeight, near = cam.radius < 17;
+  SECTORS.forEach(s => {
+    s.cur += (s.h - s.cur) * (reduced ? 1 : .12);
+    s.mesh.scale.z = s.cur; s.outline.position.y = s.cur + .003; s.group.position.y = s.cur;
+    
+    s.lbl.y = s.cur + (s.projects.length ? .62 : (BLD && state.v3d === "buildings" ? .2 : .1));
+    s.lbl.show = near || state.sel === s || (s.projects.length > 0 && cam.radius < 26) || (state.dev && s.projects.some(p => p.dev === state.dev));
+    s.lbl.el.classList.toggle("dim", !!state.sel && state.sel !== s && near);
+  });
+  labelEls.forEach(L => {
+    const show = L.sector ? L.sector.lbl.show : (!L.when || L.when());
+    if (!show){ L.el.style.visibility = "hidden"; return; }
+    v3.set(L.x, L.y, L.z).project(camera);
+    if (v3.z > 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05){ L.el.style.visibility = "hidden"; return; }
+    L.el.style.visibility = "visible";
+    L.el.style.transform = "translate(" + ((v3.x + 1) / 2 * w).toFixed(1) + "px," + ((1 - v3.y) / 2 * h).toFixed(1) + "px) translate(-50%," + (L.sector ? "-100%" : "-50%") + ")";
+  });
+  if (renderer) renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+function applyTheme(){
+  readTokens();
+  if (renderer) renderer.setClearColor(T["g-sky"]);
+  MAT.ground.color.set(T["g-ground"]); MAT.road1.color.set(T["g-road"]); MAT.road2.color.set(T["g-road2"]); MAT.rail.color.set(T["g-rail"]);
+  MAT.park.color.set(T["g-park"]); MAT.golf.color.set(T["g-golf"]); MAT.reserve.color.set(T["g-reserve"]);
+  MAT.tower.color.set(T.accent); MAT.tower.emissive = new THREE.Color(T.accent).multiplyScalar(.25);
+  MAT.towerHi.color.set(T.bad); MAT.towerHi.emissive = new THREE.Color(T.bad).multiplyScalar(.4);
+  MAT.pinStem.color.set(T["ink-3"]);
+  MAT.bld.color.set(T["g-tower"]); MAT.bldDim.color.set(T["g-tower"]);
+  MAT.bldSel.color.copy(new THREE.Color(T["g-tower"]).lerp(new THREE.Color(T.accent), .45));
+  if (BLD && BLD.outside) BLD.outside.material = MAT.bld;
+  MAT.outline.color.set(T["g-outline"]);
+  ["yellow","rapid","airport","blue","magenta"].forEach(k => LINE_MATS[k].color.set(T["m-" + k]));
+  LINE_MATS.gmrl.color.set(T["m-plan"]); LINE_MATS.rrts.color.set(T["m-rrts"]); LINE_MATS.white.color.set(T.surface);
+  SECTORS.forEach(s => s.hazeMat.color.set(T["g-smog"]));
+  colorSectors();
+}
+
+/* =====================================================================
+   SHEET VIEWS
+   ===================================================================== */
+const sheet = $("#sheet"), body = $("#sheetBody");
+let stack = [{type:"home"}];
+const setSheet = st => sheet.dataset.state = st;
+$("#handle").addEventListener("click", () => setSheet(sheet.dataset.state === "open" ? "peek" : "open"));
+const ICON = {
+  back:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>',
+  heart:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+  shield:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+  sun:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+};
+const backBtn = () => stack.length > 1 ? '<button class="back" data-act="back">' + ICON.back + 'Back</button>' : "";
+function verdict(ask, market){
+  const d = ask / market - 1;
+  if (d < -.03) return {cls:"good", label:"Below the sector's market price", d};
+  if (d <= .03) return {cls:"good", label:"In line with the market", d};
+  if (d <= .10) return {cls:"warn", label:"Above the market", d};
+  return {cls:"bad", label:"Well above the market", d};
+}
+const SEGNAME = {lux:"Luxury", prem:"Premium", mid:"Mid-segment"};
+function projectCard(p){
+  const st = p.status === "Ready" ? "Ready to move in" : "Being built" + (p.ready ? ", keys around " + p.ready : "");
+  return '<button class="card" data-act="project" data-id="' + p.id + '"><div class="row"><span class="t">' + p.name + '</span>' + (p.price && p.price.psf ? '<span class="p">' + kfmt(p.price.psf[0]) + '/sq ft</span>' : '') + '</div><div class="m">' + DEVS[p.dev] + ' · Sector ' + p.sector + '</div><div class="m">' + st + '</div></button>';
+}
+function take(s){
+  const m = s.market, r = s.route.cyber.peak, op = nearestStation(s, true), pl = nearestStation(s, false);
+  const price = m < 12000 ? "One of the more affordable parts of Gurugram" : m < 18000 ? "Mid-priced for Gurugram" : m < 27000 ? "An expensive part of the city" : "Among the costliest addresses in Gurugram";
+  const air = s.aqiW < 290 ? "The air is a little cleaner than most of the city, helped by the green cover nearby." : s.aqiW > 328 ? "Winters are smoggy here, worse than the city average." : "Winter air is average for Gurugram, which still means smog from November to January.";
+  const metro = op && op.d * 1.25 < 1.6 ? "There's a metro station close by (" + op.x.n + ")." : pl && pl.d * 1.25 < 1.6 ? "No metro yet, but the new line is coming, with a station at " + pl.x.n + "." : "No metro nearby, so plan on driving.";
+  return price + ", about " + r + " minutes from Cyber City in the morning rush. " + air + " " + metro;
+}
+function listingCard(l){
+  const s = SEC[l.sector], rate = l.ask / l.sup, v = verdict(rate, s.market);
+  return '<button class="card" data-act="listing" data-id="' + l.id + '"><div class="row"><span class="t">' + l.bhk + ' · ' + fmt(l.sup) + ' sq ft</span><span class="p">' + money(l.ask) + '</span></div>' +
+    '<div class="m">' + l.society + ', Sector ' + l.sector + ' · floor ' + l.floor + '</div>' +
+    '<div class="row"><span class="chip ' + v.cls + '">' + v.label + ' ' + pct(v.d) + '</span><span class="m num">' + inr(rate) + '/sq ft</span></div></button>';
+}
+const devCounts = () => { const c = {}; PROJECTS.forEach(p => c[p.dev] = (c[p.dev] || 0) + 1); return Object.entries(c).sort((a,b) => b[1] - a[1]); };
+const nearestStation = (s, open) => { let best = null; STATIONS.filter(x => x.open === open && x.line !== "rail").forEach(x => { const d = Math.hypot(x.x - s.label[0], x.z - s.label[1]); if (!best || d < best.d) best = {d, x}; }); return best; };
+const LINE_NAME = {yellow:"Yellow Line", rapid:"Rapid Metro", airport:"Airport Line", gmrl:"new Gurugram Metro, being built", gmrl2:"new Gurugram Metro, phase 2", spur:"metro spur", rrts:"Namo Bharat RRTS, planned"};
+
+const VIEWS = {
+  home(){
+    if (state.role === "dev") return devHome();
+    const I = state.intent || {show:"both", who:"family"}, inv = I.who === "invest" || I.who === "nri";
+    const WHO = {family:"a family home", invest:"an investment", nri:"a home, from abroad"}, SHOW = {builders:"new homes from builders", owners:"homes sold by owners", both:"new and resale"};
+    const asks = inv ? ["Under 2 crore on Dwarka Expressway", "Ready to move near the metro", "4 BHK near Golf Course Road"] : ["3 BHK under 3 crore near the metro", "Good schools and parks under 4 crore", "Close to hospitals, cleaner air"];
+    return '<div class="who">Looking for ' + (WHO[I.who] || WHO.family) + ' · ' + SHOW[I.show] + '<button data-act="rewelcome">Change</button></div>' +
+      (inv ? returnsCard() : prefsBlock()) +
+      '<h3 class="sec-title">Or just ask</h3><div class="chips">' + asks.map(a => '<button data-act="ask" data-id="' + a + '">' + a + '</button>').join("") + '</div>' +
+      (I.show !== "builders" ? '<h3 class="sec-title">Sold by the owner <small>examples</small></h3><div class="list">' + LISTINGS.slice(0,2).map(listingCard).join("") + '</div>' : '') +
+      '<details class="more"><summary>' + (inv ? "Find the right neighbourhood" : "What would it be worth today?") + '</summary>' + (inv ? prefsBlock() : returnsCard()) + '</details>' +
+      '<details class="more"><summary>Launches that sold out in days</summary>' + launchesBlock() + '</details>' +
+      '<details class="more"><summary>Browse builders and areas</summary><div class="chips">' + devCounts().slice(0, 12).map(([d]) => '<button data-act="dev" data-id="' + d + '">' + DEVS[d] + '</button>').join("") + '</div><div class="chips" style="margin-top:10px">' + ["dxp","gcr","gcer","spr","sohna","newg","old"].map(k => '<button data-act="corridor" data-id="' + k + '">' + CORR[k] + '</button>').join("") + '</div></details>';
+  },
+  ask(v){ return backBtn() + askView(v.id); },
+  dev(v){
+    const ps = PROJECTS.filter(p => p.dev === v.id);
+    return backBtn() + '<div class="sh-head"><div><h2>' + DEVS[v.id] + '</h2><div class="sub">' + ps.length + ' projects in ' + new Set(ps.map(p => p.sector)).size + ' sectors · highlighted on the map</div></div><button class="btn small" data-act="cleardev">Clear</button></div>' +
+      '<div class="list">' + ps.map(projectCard).join("") + '</div><p class="src">Projects from public reports. Check the HRERA registration before you pay anything.</p>';
+  },
+  corridor(v){
+    const list = SECTORS.filter(s => s.corr === v.id).sort((a,b) => parseInt(a.id) - parseInt(b.id));
+    return backBtn() + '<div class="sh-head"><div><h2>' + CORR[v.id] + '</h2><div class="sub">' + list.length + ' sectors · tap a row to open it</div></div></div>' +
+      '<div style="overflow-x:auto"><table class="rates"><thead><tr><th>Sector</th><th class="n">Circle</th><th class="n">Market</th><th class="n">Dec AQI</th></tr></thead><tbody>' +
+      list.map(s => '<tr data-act="sector" data-id="' + s.id + '"><td><b>' + s.id + '</b>' + (s.projects.length ? ' <span class="chip acc">' + s.projects.length + '</span>' : '') + '</td><td class="n">' + (s.circle ? fmt(s.circle) : "—") + '</td><td class="n">' + kfmt(s.mRange[0]) + '–' + kfmt(s.mRange[1]).slice(1) + '</td><td class="n">' + s.aqiW + '</td></tr>').join("") +
+      '</tbody></table></div><p class="src">' + MKT_CORR[v.id][2] + '</p>';
+  },
+  sector(v){
+    const s = SEC[v.id];
+    const soc = s.society.length ? '<h3 class="sec-title">Societies with their own government rate</h3><div style="overflow-x:auto"><table class="rates"><tbody>' + s.society.map(([n, r]) => '<tr><td>' + n + '</td><td class="n">' + inr(r) + '</td></tr>').join("") + '</tbody></table></div>' : "";
+    return backBtn() + '<div class="sh-head"><div><div class="sub" style="margin:0">' + CORR[s.corr] + '</div><h2 class="big">Sector ' + s.id + '</h2></div>' +
+      '<button class="btn small" data-act="toggle">' + (sheet.dataset.state === "open" ? "Map" : "More") + '</button></div>' +
+      '<p class="take">' + take(s) + '</p>' +
+      '<div class="stats two"><div class="stat hl"><div class="k">Flats sell for about</div><div class="v">' + kfmt(s.mRange[0]) + '–' + kfmt(s.mRange[1]).slice(1) + '</div><div class="u">per sq ft</div></div>' +
+      '<div class="stat"><div class="k">Government rate</div><div class="v">' + (s.circle ? inr(s.circle) : "Not listed") + '</div><div class="u">' + (s.circle ? "per sq ft, 2026-27" : "we couldn't find it yet") + '</div></div></div>' +
+      (state.role === "dev" ? devSectorBlock(s) : "") +
+      (s.projects.length ? '<h3 class="sec-title">Projects here</h3><div class="list">' + s.projects.map(projectCard).join("") + '</div>' : '') +
+      (s.listings.length ? '<h3 class="sec-title">Sold by the owner <small>example</small></h3><div class="list">' + s.listings.map(listingCard).join("") + '</div>' : '') +
+      '<details class="more"><summary>Air, schools, metro and commute</summary>' + liveBlock(s) + '</details>' +
+      '<details class="more"><summary>Where these numbers come from</summary>' + soc + '<p class="src">Government rate: ' + (s.circleSrc || "this sector isn't in the rate lists we could read. The Badshahpur list, which covers Sohna Road and parts of SPR, would not download.") + '</p><p class="src">Market price: ' + s.mSrc + '</p></details>';
+  },
+  project(v){
+    const p = PRJ[v.id], s = SEC[p.sector];
+    const saved = state.saved.has("p:" + p.id);
+    let bars = "";
+    if (p.price && p.price.psf){
+      const hi = Math.max(s.circle || 0, p.price.psf[1], s.mRange[1]) * 1.06;
+      const row = (label, a, b, acc) => '<div class="bar-row' + (acc ? " acc" : "") + '"><span>' + label + '</span><div class="track"><div class="fill" style="left:' + (a === b ? Math.max(0, a / hi * 100 - 1.5) : a / hi * 100).toFixed(1) + '%;width:' + Math.max(3, (b - a) / hi * 100).toFixed(1) + '%"></div></div><span class="n">' + (a === b ? inr(a) : kfmt(a) + "–" + kfmt(b).slice(1)) + '</span></div>';
+      bars = '<h3 class="sec-title">How the price compares <small>₹ per sq ft</small></h3><div class="bars">' + (s.circle ? row("Govt rate", s.circle, s.circle) : "") + row("This project", p.price.psf[0], p.price.psf[1], true) + row("Sector", s.mRange[0], s.mRange[1]) + '</div>';
+    }
+    const line = DEVS[p.dev] + "'s " + SEGNAME[p.seg].toLowerCase() + " project in Sector " + s.id + ". " + (p.status === "Ready" ? "People already live here." : "It's being built now, about " + Math.round(p.progress * 100) + "% done, with keys expected around " + p.ready + ".");
+    return backBtn() +
+      '<div class="sh-head"><div><div class="sub" style="margin:0">' + DEVS[p.dev] + ' · Sector ' + s.id + '</div><h2 class="big">' + p.name + '</h2></div></div>' +
+      '<p class="take">' + line + '</p>' +
+      (p.sold ? '<div class="verdict good" style="margin:0 0 10px"><b>Sold out fast</b>' + p.sold + '</div>' : '') +
+      (p.launch ? '<div class="panel" style="margin-bottom:10px"><div class="k">Since launch</div><b>About ' + (p.launch.now[0] / p.launch.psf).toFixed(1) + ' to ' + (p.launch.now[1] / p.launch.psf).toFixed(1) + ' times</b><div class="k">Launched near ' + inr(p.launch.psf) + ' per sq ft in ' + p.launch.when + '. Quoted at ' + inr(p.launch.now[0]) + '–' + inr(p.launch.now[1]) + ' now. The launch rate is our estimate from the starting price.</div></div>' : '') +
+      (p.price ? '<div class="stat hl" style="margin-bottom:10px"><div class="k">Price</div><div class="v" style="white-space:normal;font-size:14.5px">' + p.price.text + '</div></div>' : '') +
+      (p.progress ? '<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>' + Math.round(p.progress * 100) + '% built</b><div class="k">Keys around ' + p.ready + (p.mine ? "" : " · sample timeline") + '</div></div><button class="btn small" data-act="showmap" data-id="' + p.id + '">Watch the site</button></div><div style="height:8px;border-radius:99px;background:var(--sunken);overflow:hidden;margin-top:10px"><div style="height:100%;width:' + Math.round(p.progress * 100) + '%;background:var(--accent);border-radius:99px"></div></div></div>' : '<button class="btn small" data-act="showmap" data-id="' + p.id + '">See it on the map</button>') +
+      '<details class="more"><summary>More about this project</summary>' + (p.check ? '<p class="src">We couldn\'t confirm every detail of this project from public sources. Check its HRERA page.</p>' : '') + '<ul class="bullets">' + p.facts.map(f => '<li>' + f + '</li>').join("") + '</ul>' + bars + '</details>' +
+      '<details class="more"><summary>Living in Sector ' + s.id + '</summary>' + liveBlock(s) + '</details>' +
+      '<div class="cta"><button class="btn icon" data-act="save" data-id="p:' + p.id + '" aria-pressed="' + saved + '" aria-label="Save project">' + ICON.heart + '</button><button class="btn" data-act="desk" data-id="' + p.id + '">Talk to sales</button><button class="btn primary" data-act="visit" data-id="' + p.id + '">Book a visit</button></div>';
+  },
+  listing(v){
+    const l = LST[v.id], s = SEC[l.sector], rate = l.ask / l.sup, vd = verdict(rate, s.market);
+    const pts = [rate, s.mRange[0], s.mRange[1]].concat(s.circle ? [s.circle] : []);
+    const lo = Math.min(...pts) * .9, hi = Math.max(...pts) * 1.06, x = n => ((n - lo) / (hi - lo) * 100).toFixed(1) + "%";
+    const circleValue = (s.circle || 0) * l.sup, dutyBase = Math.max(l.ask, circleValue);
+    const saved = state.saved.has("l:" + l.id);
+    return backBtn() +
+      '<div class="sh-head"><div><h2>' + l.bhk + ' · ' + l.society + '</h2><div class="sub">Sector ' + s.id + ', ' + CORR[s.corr] + '</div></div><span class="chip good">' + ICON.shield.replace(/18/g,"13") + 'Owner verified</span></div>' +
+      '<div class="stats"><div class="stat hl"><div class="k">Asking</div><div class="v">' + money(l.ask) + '</div><div class="u num">' + inr(rate) + '/sq ft</div></div>' +
+      '<div class="stat"><div class="k">Market</div><div class="v">' + kfmt(s.mRange[0]) + '–' + kfmt(s.mRange[1]).slice(1) + '</div><div class="u">per sq ft</div></div>' +
+      '<div class="stat"><div class="k">Circle</div><div class="v">' + (s.circle ? inr(s.circle) : "—") + '</div><div class="u">official</div></div></div>' +
+      '<h3 class="sec-title">Is the price fair?</h3>' +
+      '<div class="gauge" aria-label="Asking price compared with circle rate and market range"><div class="track"></div>' +
+        '<div class="band" style="left:' + x(s.mRange[0]) + ';width:calc(' + x(s.mRange[1]) + ' - ' + x(s.mRange[0]) + ')"></div>' +
+        (s.circle ? '<div class="mk" style="left:' + x(s.circle) + '">Circle<i></i></div>' : '') +
+        '<div class="mk" style="left:' + x(s.market) + '">Market<i></i></div><div class="mk ask" style="left:' + x(rate) + '">Ask<i></i></div></div>' +
+      '<div class="verdict ' + vd.cls + '"><b>' + vd.label + ', ' + pct(vd.d) + '</b>The owner is asking ' + inr(rate) + ' per sq ft against a market range of ' + inr(s.mRange[0]) + '–' + inr(s.mRange[1]) + '.' + (s.circle ? ' That is ' + pct(rate / s.circle - 1) + ' above the official circle rate.' : '') + '</div>' +
+      '<h3 class="sec-title">The flat</h3><div class="facts">' +
+      [["Super area", fmt(l.sup) + " sq ft"], ["Carpet area", fmt(l.carpet) + " sq ft"], ["Floor", l.floor], ["Facing", l.facing], ["Building age", l.age + " years"], ["OC received", l.oc]].map(([k,vv]) => '<div><div class="k">' + k + '</div><div class="v">' + vv + '</div></div>').join("") + '</div>' +
+      '<h3 class="sec-title">What it costs you</h3><div class="costs"><div><span>Asking price</span><span class="num">' + money(l.ask) + '</span></div>' +
+        (s.circle ? '<div><span>Circle value of this flat</span><span class="num">' + money(circleValue) + '</span></div>' : '') +
+        '<div><span>Stamp duty, est. at 7%</span><span class="num">' + money(dutyBase * .07) + '</span></div><div class="saved"><span>Broker fee you don\'t pay (1%)</span><span class="num">' + money(l.ask * .01) + '</span></div></div>' +
+      '<p class="foot">Stamp duty is charged on the higher of the deal value and the circle value. 7% is the usual urban rate for a male buyer in Haryana; it is lower for women and joint owners. This is an example listing.</p>' +
+      liveBlock(s) +
+      '<div class="cta"><button class="btn icon" data-act="save" data-id="l:' + l.id + '" aria-pressed="' + saved + '" aria-label="Save listing">' + ICON.heart + '</button><button class="btn" data-act="msg" data-id="' + l.id + '">Message</button><button class="btn primary" data-act="visit" data-id="' + l.id + '">Book a viewing</button></div>';
+  }
+};
+function liveBlock(s){
+  const w = aqiCat(s.aqiW), su = aqiCat(s.aqiS), op = nearestStation(s, true), pl = nearestStation(s, false);
+  const km = d => d < .3 ? "right next door" : (d * 1.25).toFixed(1) + " km";
+  const tile = (k, v, d) => '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="d">' + d + '</div></div>';
+  return '<div class="live">' +
+    tile("Air, December", s.aqiW + ' <span class="chip ' + w.cls + '">' + w.label + '</span>', "June about " + s.aqiS + ", " + su.label.toLowerCase() + ". Modelled.") +
+    tile("Green access", s.g.toFixed(1) + "% parkland", s.park ? "Nearest big green: " + s.park + ", " + km(s.pd) : "No large park mapped nearby") +
+    tile("Schools", s.sc + " within 2 km", "Mapped on OpenStreetMap; real count is likely higher") +
+    tile("Daily needs", (s.fd + s.sh) + " places", "to eat and shop within 1.5 km") +
+    tile("Medical care", s.md + " nearby", "hospitals and clinics within 1.5 km") +
+    tile("Metro", op ? km(op.d) + " to " + op.x.n : "—", (op ? LINE_NAME[op.x.line] || "" : "") + (pl && (!op || pl.d < op.d) ? ". Planned: " + pl.x.n + ", " + km(pl.d) + " (" + LINE_NAME[pl.x.line] + ")" : "")) +
+    '</div><p class="note">Air here changes far more by month than by sector. Sectors near the Aravallis and large parks are a little cleaner; sectors beside highways and big construction sites are worse.</p>' +
+    '<h3 class="sec-title">Commute <small>by road, estimate</small></h3><div style="overflow-x:auto"><table class="rates"><thead><tr><th>To</th><th class="n">9 am</th><th class="n">11 am</th></tr></thead><tbody>' +
+    DEST.map(d => { const r = s.route[d.id]; return '<tr><td>' + d.name + '<div class="sub">' + (r.via.length ? "via " + r.via.map(c => c.name).join(", ") : "no major choke point") + '</div></td><td class="n">' + r.peak + ' min</td><td class="n">' + r.off + ' min</td></tr>'; }).join("") +
+    '</tbody></table></div>';
+}
+
+let lastKey = "";
+function render(){
+  const v = stack[stack.length - 1], key = state.role + v.type + ":" + (v.id || ""), same = key === lastKey, open = same ? $$("details", body).map(d => d.open) : [], st = body.scrollTop;
+  body.innerHTML = VIEWS[v.type](v);
+  if (same){ $$("details", body).forEach((d, i) => { if (open[i]) d.open = true; }); body.scrollTop = st; } else body.scrollTop = 0;
+  lastKey = key;
+}
+function go(view, opts){ opts = opts || {}; const top = stack[stack.length - 1]; if (!(top.type === view.type && top.id === view.id)) stack.push(view); render(); if (opts.open) setSheet("open"); }
+function selectSector(id, opts){
+  const s = SEC[id]; if (!s) return;
+  state.sel = s; highlightProject(null); colorSectors(); updateSun();
+  flyTo(s.label[0], s.label[1], mobile ? 11 : 9.5);
+  stack = [{type:"home"}, {type:"sector", id}]; render();
+  setSheet(opts && opts.open ? "open" : "peek");
+}
+function highlightProject(p){ PROJECTS.forEach(q => q.meshes && q.meshes.forEach(m => m.material = (p && q === p) ? MAT.towerHi : MAT.tower)); }
+function openProject(id){
+  const p = PRJ[id], s = SEC[p.sector]; if (!s) return;
+  if (state.sel !== s){ state.sel = s; colorSectors(); updateSun(); flyTo(s.label[0], s.label[1], mobile ? 11 : 9.5); }
+  highlightProject(p);
+  if (stack[stack.length - 1].type === "home") stack = [{type:"home"}, {type:"sector", id:s.id}];
+  go({type:"project", id}, {open:true});
+}
+function openListing(id){
+  const l = LST[id], s = SEC[l.sector];
+  if (state.sel !== s){ state.sel = s; colorSectors(); updateSun(); flyTo(s.label[0], s.label[1], mobile ? 11 : 9.5); }
+  if (stack[stack.length - 1].type === "home") stack = [{type:"home"}, {type:"sector", id:s.id}];
+  go({type:"listing", id}, {open:true});
+}
+function setDev(id){
+  state.dev = id; colorSectors();
+  if (id){
+    const ss = [...new Set(PROJECTS.filter(p => p.dev === id).map(p => p.sector))].map(x => SEC[x]).filter(Boolean);
+    if (ss.length){ const cx = ss.reduce((a,s) => a + s.label[0], 0) / ss.length, cz = ss.reduce((a,s) => a + s.label[1], 0) / ss.length; const spread = Math.max(...ss.map(s => Math.hypot(s.label[0]-cx, s.label[1]-cz))); flyTo(cx, cz, Math.max(12, Math.min(34, spread * 2.6 + 10))); }
+  }
+}
+
+/* ---------- actions ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  const id = t.dataset.id, act = t.dataset.act;
+  if (act === "back"){ stack.pop(); const top = stack[stack.length - 1]; if (top.type === "home"){ state.sel = null; highlightProject(null); setDev(null); flyTo(-1, -1, mobile ? 36 : 32); } else if (top.type !== "dev" && state.dev) setDev(null); render(); }
+  else if (act === "sector"){ switchTab("explore"); selectSector(id); }
+  else if (act === "corridor"){ const list = SECTORS.filter(s => s.corr === id); flyTo(list.reduce((a,s) => a + s.label[0], 0) / list.length, list.reduce((a,s) => a + s.label[1], 0) / list.length, mobile ? 22 : 19); go({type:"corridor", id}, {open:true}); }
+  else if (act === "dev"){ switchTab("explore"); state.sel = null; setDev(id); stack = [{type:"home"}]; go({type:"dev", id}); setSheet("peek"); }
+  else if (act === "cleardev"){ setDev(null); stack = [{type:"home"}]; render(); flyTo(-1, -1, mobile ? 36 : 32); }
+  else if (act === "project"){ switchTab("explore"); openProject(id); }
+  else if (act === "listing"){ switchTab("explore"); openListing(id); }
+  else if (act === "toggle"){ setSheet(sheet.dataset.state === "open" ? "peek" : "open"); render(); }
+  else if (act === "showmap"){ const p = PRJ[id], s = SEC[p.sector]; highlightProject(p); flyTo(s.label[0], s.label[1], 5.5); cam.phi = Math.min(cam.phi, 1.0); setSheet("peek"); $("#sunPanel").hidden = false; $("#sunBtn").setAttribute("aria-expanded","true"); toast("Move the time slider, or turn on smog"); }
+  else if (act === "save"){ if (state.saved.has(id)){ state.saved.delete(id); t.setAttribute("aria-pressed","false"); toast("Removed from Saved"); } else { state.saved.add(id); t.setAttribute("aria-pressed","true"); toast("Saved"); } persistSaved(); badges(); }
+  else if (act === "visit") openVisit(id);
+  else if (act === "msg") openMsg(id);
+  else if (act === "close") closeModal();
+  else if (act === "pick"){ $$('[data-act="pick"][data-group="' + t.dataset.group + '"]').forEach(b => b.setAttribute("aria-pressed", String(b === t))); }
+  else if (act === "confirm-visit"){ const p = visitTarget(id), withGuide = !!$('[data-group="guide"][data-guide][aria-pressed="true"]'), day = $('[data-group="day"][aria-pressed="true"]'), slot = $('[data-group="slot"][aria-pressed="true"]'); state.visits.push({id:"v" + Date.now(), p, day:day.dataset.label, slot:slot.textContent.trim(), status:null, guide:withGuide ? guideFor(p.sector).name : null}); closeModal(); badges(); renderVisits(); toast("Visit request sent to " + (p.dev ? DEVS[p.dev] : p.host)); }
+  else if (act === "send-msg"){ closeModal(); toast("Sent to " + LST[id].owner + ". Your number stays hidden."); }
+  else if (act === "pref"){ const f = state.prefs.focus, i = f.indexOf(id); if (i >= 0) f.splice(i, 1); else { if (f.length >= 3) f.shift(); f.push(id); } render(); }
+  else if (act === "budget"){ state.prefs.budget = state.prefs.budget === id ? null : id; render(); }
+  else if (act === "applyprefs"){ state.prefs.done = true; state.prefs.editing = false; state.metric = state.prefs.focus.find(k => LAYERS[chipOf(k)]) || state.priceMode; persistPrefs(); renderLayers(); render(); const top = rankSectors()[0]; if (top) flyTo(top.s.label[0], top.s.label[1], mobile ? 20 : 17); }
+  else if (act === "editprefs"){ state.prefs.editing = true; render(); }
+  else if (act === "gopost"){ switchTab("post"); if (id) renderPost(id); }
+  else if (act === "tab"){ switchTab(id); }
+  else if (act === "leadreply"){ toast("Chat opened. The buyer's number stays hidden."); }
+  else if (act === "leadcall"){ toast("Calling through a masked line"); }
+  else if (act === "vaccept" || act === "vmove"){ const st = act === "vaccept" ? "accepted" : "moved"; const v = state.visits.find(x => x.id === id); if (v) v.status = st; else state.leadState[id] = st; renderDevVisits(); badges(); toast(st === "accepted" ? "Visit confirmed. The buyer sees it now." : "New time sent to the buyer"); }
+  else if (act === "desk") openDesk(id);
+  else if (act === "ask") runAsk(id);
+  else if (act === "ret"){ const k = t.dataset.k; state.ret[k] = k === "corr" ? id : +id; render(); }
+  else if (act === "rewelcome") openWelcome(1);
+  else if (act === "welcome"){ const k = t.dataset.k;
+    if (k === "show"){ state._show = id; openWelcome(2); }
+    else { state.intent = k === "skip" ? {show:"both", who:"family"} : {show:state._show || "both", who:id}; try { localStorage.setItem("seedha-intent", JSON.stringify(state.intent)); } catch(e) {} $("#welcome").hidden = true; lastKey = ""; applyIntent(); } }
+  else if (act === "pmode"){ state.priceMode = id; state.metric = id; renderLayers(); }
+  else if (act === "cam"){ if (id === "in") goal.radius = Math.max(3, cam.radius * .6); else if (id === "out") goal.radius = Math.min(48, cam.radius * 1.6); else if (id === "left" || id === "right") goal.theta = (goal.theta != null ? goal.theta : cam.theta) + (id === "left" ? .6 : -.6); else if (id === "view"){ state.v3d = state.v3d === "buildings" ? "columns" : "buildings"; t.setAttribute("aria-pressed", String(state.v3d === "columns")); colorSectors(); } }
+  else if (act === "deskgo"){ closeModal(); toast(t.dataset.msg); }
+  else if (t.dataset.v3d){ state.v3d = t.dataset.v3d; colorSectors(); }
+});
+
+/* ---------- modals ---------- */
+const modal = $("#modal"), modalCard = $("#modalCard");
+function openModal(html){ modalCard.innerHTML = html; modal.hidden = false; const f = modalCard.querySelector("button[aria-pressed='true'], textarea, button"); if (f) f.focus(); }
+function closeModal(){ modal.hidden = true; }
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+const GUIDES = [["Anil","11 years showing homes in Gurugram"],["Kavita","8 years showing homes in Gurugram"],["Imran","14 years showing homes in Gurugram"],["Sunita","9 years showing homes in Gurugram"]];
+function guideFor(sector){ const g = GUIDES[hashN("g" + sector, GUIDES.length)]; return {name:g[0], bio:g[1], rating:(4.6 + hashN("r" + sector, 4) / 10).toFixed(1), visits:120 + hashN("n" + sector, 300)}; }
+function guideCard(sector){
+  const g = guideFor(sector);
+  return '<div class="sec-title" style="margin-top:0">Your guide</div><div class="owner" style="margin-bottom:10px"><div class="avatar">' + g.name[0] + '</div><div><b>' + g.name + '</b> · rated ' + g.rating + ' by ' + g.visits + ' buyers<div class="m" style="font-size:12.5px;color:var(--ink-2)">' + g.bio + '. Meets you at the gate with the keys.</div></div></div>' +
+    '<div class="slots"><button data-act="pick" data-group="guide" data-guide="1" aria-pressed="true">Come with me</button><button data-act="pick" data-group="guide" aria-pressed="false">I will go alone</button></div>' +
+    '<p style="font-size:12.5px">Guides are paid a flat fee by Seedha for each visit. They earn the same whichever home you choose, and they never see your phone number. Sample guide for the prototype.</p>';
+}
+function visitTarget(id){ const L = LST[id]; return PRJ[id] || {id, name:L.bhk + " in Sector " + L.sector, sector:L.sector, dev:null, host:L.owner + ", the owner"}; }
+function openVisit(id){
+  const p = visitTarget(id), dv = p.dev ? DEVS[p.dev] : p.host, days = [];
+  for (let i = 1; i <= 5; i++){ const d = new Date(); d.setDate(d.getDate() + i); days.push(d); }
+  openModal('<h3>Visit ' + p.name + '</h3><p>' + (p.dev ? dv + '\'s own sales team gets this request directly.' : 'The owner gets this request directly.') + ' No broker is involved.</p>' +
+    '<div class="sec-title" style="margin-top:0">Day</div><div class="slots">' + days.map((d, i) => { const lab = d.toLocaleDateString("en-IN", {weekday:"short", day:"numeric", month:"short"}); return '<button data-act="pick" data-group="day" data-label="' + lab + '" aria-pressed="' + (i === 1) + '">' + d.toLocaleDateString("en-IN",{weekday:"short"}) + '<small>' + d.toLocaleDateString("en-IN",{day:"numeric", month:"short"}) + '</small></button>'; }).join("") + '</div>' +
+    '<div class="sec-title" style="margin-top:0">Time</div><div class="slots">' + ["10:30 am","12:00 pm","3:00 pm","5:00 pm"].map((t,i) => '<button data-act="pick" data-group="slot" aria-pressed="' + (i === 0) + '">' + t + '</button>').join("") + '</div>' +
+    guideCard(p.sector) + '<div class="shield">' + ICON.shield + '<span>Only ' + dv + ' sees your number, and only to confirm this visit. This is a prototype: no request is actually sent.</span></div>' +
+    '<div style="display:flex;gap:8px"><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="confirm-visit" data-id="' + p.id + '">Request visit</button></div>');
+}
+function openDesk(id){
+  const p = PRJ[id], dv = DEVS[p.dev], opt = (label, sub, msg) => '<button class="card" data-act="deskgo" data-msg="' + msg + '"><div class="row"><span class="t">' + label + '</span></div><div class="m">' + sub + '</div></button>';
+  openModal('<h3>' + dv + ' sales desk</h3><p>You reach ' + dv + '\'s own team for ' + p.name + '. No broker, no call centre reselling your number. Typical reply: under 10 minutes.</p><div class="list">' +
+    opt("Call the sales desk", "Through a masked line. They see a Seedha number, not yours.", "Connecting you to " + dv + " (prototype)") +
+    opt("Chat now", "Ask about prices, floor plans or payment plans in writing.", "Chat opened with " + dv + " (prototype)") +
+    opt("Live video walkthrough", "A sales executive shows you the site or sample flat on video.", "Video walkthrough requested (prototype)") +
+    opt("Get the price sheet and floor plans", "Sent to your Seedha inbox, not your WhatsApp.", "Price sheet requested from " + dv + " (prototype)") +
+    '</div><div class="shield" style="margin-top:14px">' + ICON.shield + '<span>Your number is revealed only if you choose to share it. This is a prototype: nothing is actually sent.</span></div><button class="btn" data-act="close" style="width:100%">Close</button>');
+}
+function openMsg(id){
+  const l = LST[id];
+  openModal('<h3>Message ' + l.owner + '</h3><p>About the ' + l.bhk + ' in Sector ' + l.sector + '.</p>' +
+    '<label for="msgText" class="sunread">Your message</label><textarea id="msgText">Hi ' + l.owner + ', I\'m interested in your ' + l.bhk + '. Could I see it this weekend?</textarea>' +
+    '<div class="shield">' + ICON.shield + '<span>Your number stays hidden. The owner sees your first name and this message. This is a prototype: nothing is sent.</span></div>' +
+    '<div style="display:flex;gap:8px"><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="send-msg" data-id="' + l.id + '">Send</button></div>');
+}
+let toastTimer;
+function toast(msg){ const el = $("#toast"); el.textContent = msg; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.hidden = true, 2600); }
+
+/* ---------- tabs & roles ---------- */
+const TI = p => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' + p + '</svg>';
+const TICON = {
+  map:TI('<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/>'),
+  heart:TI('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
+  cal:TI('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+  shield:TI('<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/>'),
+  chat:TI('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>'),
+  plus:TI('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>')
+};
+const TABS = {
+  buyer:[["explore","Explore","map"],["saved","Saved","heart"],["visits","Visits","cal"],["promise","Promise","shield"]],
+  dev:[["explore","Market","map"],["leads","Leads","chat"],["devvisits","Visits","cal"],["post","Post","plus"]]
+};
+function renderTabs(){
+  $("#tabs").innerHTML = TABS[state.role].map(([id, label, ic]) => '<button data-tab="' + id + '"' + (state.tab === id ? ' aria-current="page"' : '') + '><span class="wrap">' + TICON[ic] + '<i class="badge" data-badge="' + id + '" hidden></i></span>' + label + '</button>').join("");
+  badges();
+}
+function switchTab(tab){
+  state.tab = tab;
+  $$("#tabs button").forEach(b => { if (b.dataset.tab === tab) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  ["explore","saved","visits","promise","leads","devvisits","post"].forEach(k => $("#view-" + k).hidden = k !== tab);
+  const r = {saved:renderSaved, visits:renderVisits, leads:renderLeads, devvisits:renderDevVisits, post:() => renderPost()}[tab];
+  if (r) r(); else requestAnimationFrame(resize);
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (b) switchTab(b.dataset.tab); });
+function badges(){
+  const set = (id, n) => { const el = $('[data-badge="' + id + '"]'); if (el){ el.hidden = !n; el.textContent = n; } };
+  set("saved", state.saved.size); set("visits", state.visits.length);
+  set("devvisits", state.visits.filter(v => v.p.dev === state.devAs && !v.status).length);
+  set("leads", PROJECTS.some(p => p.dev === state.devAs) ? 3 : 0);
+}
+function renderLayers(){
+  let order;
+  if (state.role === "dev") order = ["demand","price","commute"];
+  else { const f = state.prefs.done ? state.prefs.focus.map(chipOf).filter(k => LAYERS[k]) : []; order = [...new Set(f.concat(["price","air","green","schools","commute"]))]; }
+  if (!order.includes(chipOf(state.metric))) state.metric = order[0] === "price" ? state.priceMode : order[0];
+  $("#metric").innerHTML = order.map(k => '<button data-metric="' + k + '" aria-pressed="' + (k === chipOf(state.metric)) + '">' + LAYERS[k] + '</button>').join("");
+  $("#dests").hidden = state.metric !== "commute";
+  colorSectors();
+}
+function setRole(r){
+  state.role = r; $("#app").dataset.role = r;
+  $$("#role button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.role === r)));
+  state.sel = null; highlightProject(null);
+  state.metric = r === "dev" ? "demand" : (state.prefs.done && state.prefs.focus.find(k => LAYERS[chipOf(k)])) || state.priceMode;
+  stack = [{type:"home"}]; state.tab = "explore";
+  renderTabs(); switchTab("explore"); readTokens(); renderLayers(); applyTheme(); render(); setSheet("peek");
+  if (r === "dev") setDev(state.devAs); else { setDev(null); flyTo(-1, -1, mobile ? 36 : 32); }
+  $("#q").placeholder = r === "dev" ? "Search a sector or a competitor's project" : "Ask: 3 BHK under 3 Cr near metro";
+}
+$("#role").addEventListener("click", e => { const b = e.target.closest("button[data-role]"); if (b && b.dataset.role !== state.role) setRole(b.dataset.role); });
+
+/* ---------- what would it be worth today ---------- */
+function returnsCard(){
+  const R = state.ret, g = gFor(R.corr), mult = idx(R.corr, 2026) / idx(R.corr, R.year), now = R.amt * mult, yrs = 2026 - R.year, fd = R.amt * Math.pow(1.065, yrs);
+  const chip = (k, v, label) => '<button data-act="ret" data-k="' + k + '" data-id="' + v + '" aria-pressed="' + (String(R[k]) === String(v)) + '">' + label + '</button>';
+  const sc5 = [["Prices stall", 0], ["Steady, about 6% a year", .06], ["The boom continues, 12% a year", .12]];
+  return '<div class="prefs ret"><h3>If you had bought in ' + R.year + '</h3>' +
+    '<div class="chips">' + [[1e7,"₹1 Cr"],[2e7,"₹2 Cr"],[3e7,"₹3 Cr"],[5e7,"₹5 Cr"]].map(([v, l]) => chip("amt", v, l)).join("") + '</div>' +
+    '<div class="chips">' + [2019,2020,2021,2022,2023].map(y => chip("year", y, y)).join("") + '</div>' +
+    '<div class="chips">' + [["dxp","Dwarka Expressway"],["gcer","Golf Course Ext."],["spr","SPR"],["city","City average"]].map(([v, l]) => chip("corr", v, l)).join("") + '</div>' +
+    '<div><div class="ret-big">' + money(now) + '</div><div class="k" style="margin-top:6px;font-size:13px;color:var(--ink)">is about what ' + money(R.amt) + ' on ' + g.name.replace("Gurugram on average", "an average Gurugram flat") + ' would be worth today: ' + mult.toFixed(1) + ' times in ' + yrs + ' years. In a bank deposit it would be near ' + money(fd) + '.</div></div>' +
+    spark([2019,2020,2021,2022,2023,2024,2025,2026].map(y => idx(R.corr, y)), "Average price per square foot, 2019 to 2026") +
+    '<div class="k">' + g.src + '. The path between those two prices is estimated. Before stamp duty, upkeep and tax, and a flat cannot be sold in a day. From 2015 to 2020, Gurugram prices barely moved.</div>' +
+    '<details class="more"><summary>And the next five years?</summary><div class="k" style="margin-bottom:8px">Nobody knows. Three ways it could go for ' + money(R.amt) + ' put in today:</div><div class="costs">' + sc5.map(([l, r]) => '<div><span>' + l + '</span><span class="num">' + money(R.amt * Math.pow(1 + r, 5)) + '</span></div>').join("") + '</div></details></div>';
+}
+
+/* ---------- ask in plain words ---------- */
+function parseAsk(q){
+  const t = q.toLowerCase(), o = {flags:[]};
+  let m = t.match(/(\d+(?:\.\d+)?)\s*(crores?|cr|lakhs?|lacs?|l)\b/); if (m) o.budget = +m[1] * (m[2][0] === "c" ? 1e7 : 1e5);
+  m = t.match(/(\d)\s*bhk/); o.bhk = m ? +m[1] : null; o.area = ({1:650, 2:1200, 3:1800, 4:2600, 5:3600})[o.bhk] || 1800;
+  [["metro",/metro/],["air",/clean|pollution|smog|aqi|\bair\b/],["schools",/school|kids|children/],["green",/park|green|garden/],["food",/market|restaurant|dining|food|shop|mall/],["medical",/hospital|medical|elder|parents|senior|clinic/]].forEach(([k, re]) => { if (re.test(t)) o.flags.push(k); });
+  o.corr = ([["dxp",/dwarka/],["gcer",/golf course ext/],["gcr",/golf course/],["spr",/\bspr\b|southern peripheral/],["sohna",/sohna/],["newg",/new guru?g|manesar/],["old",/old guru?g/]].find(([k, re]) => re.test(t)) || [])[0];
+  o.dest = ([["cyber",/cyber/],["air",/airport|igi/],["udyog",/udyog/],["rail",/railway/]].find(([k, re]) => re.test(t)) || [])[0];
+  o.ready = /ready/.test(t) ? "Ready" : /under construction|being built|new launch/.test(t) ? "Under construction" : null;
+  o.dev = Object.keys(DEVS).find(k => t.includes(DEVS[k].toLowerCase().split(" ")[0]));
+  o.any = !!(o.budget || o.bhk || o.flags.length || o.corr || o.dest || o.ready || o.dev);
+  return o;
+}
+let askTop = null;
+function askView(q){
+  const o = parseAsk(q); askTop = null;
+  const examples = '<div class="chips">' + ["3 BHK under 3 crore near the metro", "Good schools and parks under 4 crore", "DLF, ready to move"].map(a => '<button data-act="ask" data-id="' + a + '">' + a + '</button>').join("") + '</div>';
+  if (!o.any) return '<div class="sh-head"><div><h2>I didn\u2019t catch that</h2><div class="sub">Tell me a budget, a size, or what you want nearby. For example:</div></div></div>' + examples;
+  const bits = [o.bhk ? "a " + o.bhk + " BHK" : "a home"];
+  if (o.budget) bits.push("under " + money(o.budget));
+  if (o.corr) bits.push("on " + CORR[o.corr]);
+  const FL = {metro:"close to the metro", air:"with cleaner air", schools:"near schools", green:"near parks", food:"with markets and places to eat", medical:"close to hospitals"};
+  o.flags.forEach(k => bits.push(FL[k]));
+  if (o.dest) bits.push("a short drive from " + DEST.find(d => d.id === o.dest).name);
+  if (o.ready) bits.push(o.ready === "Ready" ? "ready to move into" : "still being built");
+  if (o.dev) bits.push("by " + DEVS[o.dev]);
+  const match = p => (!o.dev || p.dev === o.dev) && (!o.ready || p.status === o.ready);
+  let pool = SECTORS.filter(s => (!o.corr || s.corr === o.corr) && (!o.budget || s.mRange[0] * o.area <= o.budget * 1.05));
+  if (o.dev || o.ready) pool = pool.filter(s => s.projects.some(match));
+  const head = '<div class="sh-head"><div><div class="sub" style="margin:0">You asked: ' + esc(q) + '</div><h2 style="font-size:19px;line-height:1.25">Here\u2019s where I\u2019d look for ' + bits.join(", ") + '.</h2></div></div>';
+  if (!pool.length) return head + '<div class="empty">Nothing fits all of that. Try a higher budget or fewer conditions.</div>' + examples;
+  const N = (f, inv) => { const v = pool.map(f), lo = Math.min(...v), hi = Math.max(...v); return s => { const t = (f(s) - lo) / (hi - lo || 1); return inv ? 1 - t : t; }; };
+  const stn = s => { const x = nearestStation(s, true); return x ? x.d : 9; };
+  const sc = {metro:N(stn, true), air:N(s => s.aqiW, true), schools:N(s => s.sc), green:N(s => s.g), food:N(s => s.fd + s.sh), medical:N(s => s.md)};
+  const dsc = o.dest ? N(s => s.route[o.dest].peak, true) : null, cheap = N(s => s.market, true);
+  const why = {metro:s => (stn(s) * 1.25).toFixed(1) + " km to the metro", air:s => s.aqiW < 300 ? "cleaner air" : "average air", schools:s => s.sc + " schools", green:s => s.g.toFixed(1) + "% parkland", food:s => (s.fd + s.sh) + " places to eat and shop", medical:s => s.md + " hospitals and clinics"};
+  const ranked = pool.map(s => ({s, score:o.flags.reduce((a, k) => a + sc[k](s), 0) + (dsc ? dsc(s) : 0) + (s.projects.some(match) ? .25 : 0) + (o.flags.length || dsc ? 0 : cheap(s) * .5)})).sort((a, b) => b.score - a.score).slice(0, 5);
+  askTop = ranked[0].s;
+  return head + '<div class="list">' + ranked.map(({s}, i) => {
+    const chips = o.flags.slice(0, 3).map(k => why[k](s)).concat(o.dest ? [s.route[o.dest].peak + " min drive"] : []);
+    const ps = s.projects.filter(match).slice(0, 3).map(p => p.name).join(", ");
+    return '<button class="card" data-act="sector" data-id="' + s.id + '"><div class="pick"><span class="rank">' + (i + 1) + '</span><div style="min-width:0;flex:1"><div class="row"><span class="t">Sector ' + s.id + '</span><span class="m">' + CORR[s.corr] + '</span></div><div class="m">' + (o.bhk || 3) + ' BHK from about ' + money(s.mRange[0] * o.area) + '</div>' + (ps ? '<div class="m">' + ps + '</div>' : '') + (chips.length ? '<div class="chips" style="margin-top:6px;gap:5px">' + chips.map(c => '<span class="chip acc">' + c + '</span>').join("") + '</div>' : '') + '</div></div></button>';
+  }).join("") + '</div><p class="src">Prices are estimates from the sector\u2019s market range. This prototype matches on keywords; the real product would use an AI model to understand the question.</p>';
+}
+function runAsk(text){
+  const raw = (text || "").trim(); if (!raw) return;
+  results.hidden = true; q.value = ""; q.blur();
+  const sid = raw.replace(/^(sector|sec)\s*/i, "").toUpperCase(); if (SEC[sid]){ switchTab("explore"); selectSector(sid); return; }
+  if (state.role !== "buyer") setRole("buyer");
+  switchTab("explore"); state.sel = null; highlightProject(null); setDev(null);
+  stack = [{type:"home"}, {type:"ask", id:raw}]; render(); setSheet("open");
+  if (askTop) flyTo(askTop.label[0], askTop.label[1], mobile ? 22 : 18);
+}
+
+/* ---------- welcome storyline ---------- */
+function openWelcome(step){
+  const W = $("#welcome"), opt = (k, id, title, sub) => '<button data-act="welcome" data-k="' + k + '" data-id="' + id + '"><b>' + title + '</b><span>' + sub + '</span></button>';
+  W.innerHTML = step === 2
+    ? '<div class="w-in"><div class="w-brand">Seedha</div><h1>And who is it for?</h1><div class="w-opts">' + opt("who","family","A home for my family","Somewhere we will live for years") + opt("who","invest","An investment","I care about what it will be worth") + opt("who","nri","I am buying from abroad","I need to do most of this remotely") + opt("who","builder","I am a builder","I want to list my projects") + '</div></div>'
+    : '<div class="w-in"><div class="w-brand">Seedha · Gurugram</div><h1>What would you like to see today?</h1><div class="w-opts">' + opt("show","builders","New homes, straight from the builder","Being built now, or ready to move into") + opt("show","owners","Homes sold by their owners","Resale flats, with the owner verified") + opt("show","both","Everything","Show me both") + '</div><button class="w-skip" data-act="welcome" data-k="skip">Skip, just show me the map</button></div>';
+  W.hidden = false;
+}
+function applyIntent(quiet){
+  const I = state.intent; if (!I) return;
+  if (I.who === "builder"){ if (state.role !== "dev") setRole("dev"); }
+  else { if (state.role !== "buyer") setRole("buyer"); else { if (I.who !== "family"){ state.metric = state.priceMode; renderLayers(); } render(); } }
+  if (!quiet) setTimeout(() => toast("Drag to move around. Pinch or scroll to zoom."), 500);
+}
+
+/* ---------- buyer: personal picks ---------- */
+function prefsBlock(){
+  const P = state.prefs;
+  if (!P.done || P.editing){
+    return '<div class="prefs"><h3>What matters to you?</h3><div class="k">Pick up to three. The map will point you to the right sectors.</div><div class="chips">' +
+      FOCUS.map(([k, l]) => '<button data-act="pref" data-id="' + k + '" aria-pressed="' + P.focus.includes(k) + '">' + l + '</button>').join("") +
+      '</div><div class="k">Budget</div><div class="chips">' + BUDGETS.map(([k, l]) => '<button data-act="budget" data-id="' + k + '" aria-pressed="' + (P.budget === k) + '">' + l + '</button>').join("") +
+      '</div><button class="btn primary" data-act="applyprefs"' + (P.focus.length ? '' : ' disabled') + '>Show me where to look</button></div>';
+  }
+  return '<div class="sec-title" style="margin-top:4px"><span>Picked for you</span><button class="btn small" data-act="editprefs">Change</button></div><div class="list">' +
+    rankSectors().slice(0, 4).map((p, i) => '<button class="card" data-act="sector" data-id="' + p.s.id + '"><div class="pick"><span class="rank">' + (i + 1) + '</span><div style="min-width:0;flex:1"><div class="row"><span class="t">Sector ' + p.s.id + '</span><span class="p">' + kfmt(p.s.mRange[0]) + '–' + kfmt(p.s.mRange[1]).slice(1) + '</span></div><div class="m">' + CORR[p.s.corr] + (p.s.projects.length ? ' · ' + p.s.projects.length + ' projects' : '') + '</div><div class="chips" style="margin-top:6px;gap:5px">' + p.why.map(w => '<span class="chip acc">' + w + '</span>').join("") + '</div></div></div></button>').join("") + '</div>';
+}
+function rankSectors(){
+  const P = state.prefs;
+  const norm = (k, invert) => { const v = SECTORS.map(s => val(s, k)).filter(x => x != null), lo = Math.min(...v), hi = Math.max(...v); return s => { const x = val(s, k); if (x == null) return .3; const t = (x - lo) / (hi - lo || 1); return invert ? 1 - t : t; }; };
+  const sc = {air:norm("air", true), commute:norm("commute", true), schools:norm("schools"), green:s => Math.min(1, s.g / 6), gap:norm("gap", true), food:norm("food"), medical:norm("medical")};
+  const bud = BUDGETS.find(x => x[0] === P.budget);
+  let pool = SECTORS.filter(s => s.projects.length || s.circle);
+  if (bud){ const f = pool.filter(s => { const price = s.market * 1800; return price >= bud[2] * .75 && price <= bud[3] * 1.25; }); if (f.length >= 4) pool = f; }
+  const destName = DEST.find(d => d.id === state.dest).name;
+  const why = (s, k) => ({air:"Dec AQI " + s.aqiW, commute:s.route[state.dest].peak + " min to " + destName, schools:s.sc + " schools nearby", green:s.g.toFixed(1) + "% parkland", gap:s.gap != null ? "Market " + pct(s.gap) + " over circle" : "Value pick", food:(s.fd + s.sh) + " places to eat and shop", medical:s.md + " hospitals and clinics"}[k]);
+  return pool.map(s => ({s, score:P.focus.reduce((a, k) => a + sc[k](s), 0) / Math.max(1, P.focus.length) + (s.projects.length ? .04 : 0), why:P.focus.slice(0, 2).map(k => why(s, k)).concat(bud ? ["~" + money(s.market * 1800) + " for 1,800 sq ft"] : [])})).sort((a, b) => b.score - a.score);
+}
+
+/* ---------- developer side ---------- */
+function devStats(dev){
+  const ps = PROJECTS.filter(p => p.dev === dev);
+  const views = ps.reduce((a, p) => a + 120 + hashN("v" + p.id, 480), 0);
+  const visits = ps.reduce((a, p) => a + 2 + hashN("s" + p.id, 9), 0) + state.visits.filter(v => v.p.dev === dev).length;
+  const days = Array.from({length:14}, (_, i) => Math.round(views / 14 * (.6 + hashN(dev + i, 80) / 100) * (1 + i * .03)));
+  return {ps, views, saves:Math.round(views * .07), visits, days};
+}
+function spark(days, label){
+  const W = 320, H = 70, mx = Math.max(...days, 1), step = W / (days.length - 1);
+  const pts = days.map((d, i) => [i * step, H - 6 - d / mx * (H - 16)]);
+  const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" "), last = pts[pts.length - 1];
+  return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (label || "Daily buyer views over the last 14 days") + '"><path d="' + line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="var(--accent-soft)"/><path d="' + line + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/><circle cx="' + (last[0] - 4) + '" cy="' + last[1] + '" r="4" fill="var(--accent)"/></svg>';
+}
+function devProjectCard(p){
+  const s = SEC[p.sector], v = 120 + hashN("v" + p.id, 480);
+  const pos = p.price && p.price.psf && s ? (p.price.psf[0] + p.price.psf[1]) / 2 / s.market - 1 : null;
+  return '<button class="card" data-act="project" data-id="' + p.id + '"><div class="row"><span class="t">' + p.name + '</span><span class="chip ' + (p.status === "Ready" ? "good" : "acc") + '">' + p.status + '</span></div><div class="m">Sector ' + p.sector + ' · ' + fmt(v) + ' views this week</div>' + (pos != null ? '<div class="m">Priced ' + pct(pos) + ' against the sector market</div>' : '') + '</button>';
+}
+function devHome(){
+  const st = devStats(state.devAs), top = SECTORS.slice().sort((a, b) => b.demand - a.demand).slice(0, 5), mx = top[0].demand;
+  return '<div class="sh-head"><div><div class="sub" style="margin:0 0 2px">Signed in as · demo account</div><h2>' + DEVS[state.devAs] + '</h2></div>' +
+    '<div class="field" style="width:148px"><select id="devAs" aria-label="Switch developer account">' + Object.entries(DEVS).map(([k, n]) => '<option value="' + k + '"' + (k === state.devAs ? " selected" : "") + '>' + n + '</option>').join("") + '</select></div></div>' +
+    '<div class="kpis"><div class="kpi"><div class="v">' + fmt(st.views) + '</div><div class="k">buyers viewed</div><div class="d">+12% this week</div></div><div class="kpi"><div class="v">' + fmt(st.saves) + '</div><div class="k">saved a project</div></div><div class="kpi"><div class="v">' + st.visits + '</div><div class="k">visit requests</div></div></div>' +
+    '<div class="panel" style="margin-top:10px"><div class="k">Buyer views, last 14 days</div>' + spark(st.days) + '</div>' +
+    '<h3 class="sec-title">Your projects <small>' + st.ps.length + ' on the map</small></h3>' + (st.ps.length ? '<div class="list">' + st.ps.map(devProjectCard).join("") + '</div>' : '<div class="empty">No projects yet. Post your first one.</div>') +
+    '<h3 class="sec-title">Where buyers are looking <small>this week</small></h3><div class="hbars">' + top.map(s => '<button class="hbar" data-act="sector" data-id="' + s.id + '"><span>Sector ' + s.id + '</span><span class="track"><span class="fill" style="display:block;width:' + (s.demand / mx * 100).toFixed(0) + '%"></span></span><span class="n">' + s.demand + '</span></button>').join("") + '</div>' +
+    '<p class="src">Activity numbers are sample data for the prototype.</p>' +
+    '<div class="cta"><button class="btn primary" data-act="gopost">Post a new project</button></div>';
+}
+function devSectorBlock(s){
+  const rivals = s.projects.filter(p => p.dev !== state.devAs);
+  return '<h3 class="sec-title">For developers <small>sample activity</small></h3><div class="kpis"><div class="kpi"><div class="v">' + s.demand + '</div><div class="k">buyers browsing</div></div><div class="kpi"><div class="v">' + rivals.length + '</div><div class="k">competing projects</div></div><div class="kpi"><div class="v">' + kfmt(s.market) + '</div><div class="k">market mid, /sq ft</div></div></div>' +
+    '<div style="margin-top:10px"><button class="btn" data-act="gopost" data-id="' + s.id + '" style="width:100%">Price a launch in Sector ' + s.id + '</button></div>';
+}
+function renderLeads(){
+  const ps = PROJECTS.filter(p => p.dev === state.devAs), L = "ARSKMNPV";
+  const real = state.visits.filter(v => v.p.dev === state.devAs).map(v => '<div class="lead"><div class="avatar">You</div><div class="body"><div class="row"><span class="t">Visit request · ' + v.p.name + '</span><span class="chip warn">New</span></div><div class="m">' + v.day + ' at ' + v.slot + ' · sent from the buyer side of this prototype</div><div class="acts"><button class="btn small" data-act="tab" data-id="devvisits">Open visits</button></div></div></div>');
+  const sample = ps.length ? Array.from({length:6}, (_, i) => { const p = ps[i % ps.length], h = hashN(state.devAs + i, 4096);
+    return '<div class="lead"><div class="avatar">' + L[h % 8] + L[(h >> 3) % 8] + '</div><div class="body"><div class="row"><span class="t">Buyer · ' + ["2 BHK","3 BHK","4 BHK"][h % 3] + '</span><span class="m">' + ["Just now","2 h ago","Today","Yesterday"][h % 4] + '</span></div><div class="m">Budget ' + ["₹1.5–2 Cr","₹2–3 Cr","₹3–5 Cr","₹5–8 Cr"][(h >> 2) % 4] + ' · viewed ' + p.name + ' ' + (2 + h % 6) + ' times</div><div class="acts"><button class="btn small" data-act="leadreply">Reply in chat</button><button class="btn small" data-act="leadcall">Masked call</button></div></div></div>'; }) : [];
+  $("#view-leads").innerHTML = '<h1>Leads</h1><p class="lead">Buyers who asked about your projects. Their numbers stay hidden until they choose to share them, and nobody else gets this list.</p><div class="list">' + (real.concat(sample).join("") || '<div class="empty">No leads yet.</div>') + '</div><p class="foot">Sample leads for the prototype.</p>';
+}
+function renderDevVisits(){
+  const mine = state.visits.filter(v => v.p.dev === state.devAs);
+  const ps = PROJECTS.filter(p => p.dev === state.devAs);
+  const sample = ps.slice(0, 2).map((p, i) => ({id:"s" + p.id, p, day:["Sat, 5 Dec","Sun, 6 Dec"][i], slot:["11:00 am","4:00 pm"][i], status:state.leadState["s" + p.id] || null, sample:true}));
+  const row = v => '<div class="lead"><div class="avatar">' + (v.sample ? "B" : "You") + '</div><div class="body"><div class="row"><span class="t">' + v.p.name + '</span>' + (v.status === "accepted" ? '<span class="chip good">Confirmed</span>' : v.status === "moved" ? '<span class="chip acc">New time offered</span>' : '<span class="chip warn">Needs reply</span>') + '</div><div class="m">' + v.day + ' at ' + v.slot + '</div>' + (v.status ? '' : '<div class="acts"><button class="btn small" data-act="vaccept" data-id="' + v.id + '">Confirm</button><button class="btn small" data-act="vmove" data-id="' + v.id + '">Offer another time</button></div>') + '</div></div>';
+  $("#view-devvisits").innerHTML = '<h1>Site visits</h1><p class="lead">Requests go straight to your sales team. Confirm here and the buyer sees it on their side.</p><div class="list">' + (mine.concat(sample).map(row).join("") || '<div class="empty">No visit requests yet.</div>') + '</div>';
+}
+const field = (id, label, inner) => '<div class="field"><label for="' + id + '">' + label + '</label>' + inner + '</div>';
+function renderPost(prefSector){
+  const sid = prefSector || "103";
+  const opts = SECTORS.slice().sort((a, b) => parseInt(a.id) - parseInt(b.id) || a.id.localeCompare(b.id)).map(s => '<option value="' + s.id + '"' + (s.id === sid ? " selected" : "") + '>Sector ' + s.id + ' · ' + CORR[s.corr] + '</option>').join("");
+  $("#view-post").innerHTML = '<h1>Post a project</h1><p class="lead">Buyers see it on the map as soon as your HRERA number checks out. No broker channel, no lead resale.</p><form class="form" id="postForm" novalidate>' +
+    field("pName", "Project name", '<input id="pName" placeholder="e.g. Skyline Residences" autocomplete="off">') +
+    field("pSector", "Sector", '<select id="pSector">' + opts + '</select>') +
+    field("pSeg", "Segment", '<select id="pSeg"><option value="mid">Mid-segment</option><option value="prem" selected>Premium</option><option value="lux">Luxury</option></select>') +
+    field("pPrice", "Launch price, ₹ per sq ft", '<input id="pPrice" type="number" inputmode="numeric" min="3000" step="100" value="15000">') +
+    field("pReady", "Expected possession year", '<input id="pReady" type="number" inputmode="numeric" min="2026" max="2035" value="2030">') +
+    field("pHomes", "Homes on offer", '<input id="pHomes" placeholder="3 BHK 1,950 sq ft · 4 BHK 2,600 sq ft" autocomplete="off">') +
+    field("pRera", "HRERA registration number", '<input id="pRera" placeholder="Checked before going live" autocomplete="off">') +
+    '<div id="postPreview"></div><button class="btn primary" type="submit">Publish for verification</button></form>';
+  updatePostPreview();
+}
+function updatePostPreview(){
+  const box = $("#postPreview"); if (!box) return;
+  const s = SEC[$("#pSector").value], price = +$("#pPrice").value || 0, name = $("#pName").value.trim() || "Your project";
+  const hi = Math.max(s.circle || 0, price, s.mRange[1]) * 1.08;
+  const row = (label, a, b, acc) => '<div class="bar-row' + (acc ? " acc" : "") + '"><span>' + label + '</span><div class="track"><div class="fill" style="left:' + (a === b ? Math.max(0, a / hi * 100 - 1.5) : a / hi * 100).toFixed(1) + '%;width:' + Math.max(3, (b - a) / hi * 100).toFixed(1) + '%"></div></div><span class="n">' + (a === b ? inr(a) : kfmt(a) + "–" + kfmt(b).slice(1)) + '</span></div>';
+  const d = price / s.market - 1, cls = d < -.05 ? "good" : d <= .1 ? "warn" : "bad";
+  box.innerHTML = '<div class="panel"><div class="k" style="margin-bottom:8px">Where your price sits in Sector ' + s.id + '</div><div class="bars">' + (s.circle ? row("Circle rate", s.circle, s.circle) : "") + row("Your launch", price, price, true) + row("Sector market", s.mRange[0], s.mRange[1]) + '</div>' +
+    '<div class="verdict ' + cls + '"><b>' + pct(d) + ' against the market</b>' + (s.circle && price < s.circle ? "That is below the circle rate; registry would still be charged on the circle value." : cls === "good" ? "Buyers will see this as good value." : cls === "warn" ? "Close to the market. Expect buyers to compare carefully." : "Well above the market. Buyers will see a red flag on the listing.") + '</div></div>' +
+    '<div class="k" style="font-size:12px;color:var(--ink-2);margin:12px 0 6px">How buyers will see it</div>' + projectCard({id:"_preview", dev:state.devAs, name, sector:s.id, seg:$("#pSeg").value, status:"Under construction", price:{text:inr(price) + " per sq ft"}, check:false}).replace("<button", "<div").replace(/<\/button>$/, "</div>");
+}
+$("#view-post").addEventListener("input", updatePostPreview);
+$("#view-post").addEventListener("change", updatePostPreview);
+$("#view-post").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#pName").value.trim(); if (!name){ $("#pName").focus(); toast("Add a project name"); return; }
+  const s = SEC[$("#pSector").value], price = +$("#pPrice").value || 0, homes = $("#pHomes").value.trim();
+  const p = PJ("new" + Date.now(), state.devAs, name, s.id, $("#pSeg").value, "Under construction", (homes ? [homes] : []).concat(["Posted by " + DEVS[state.devAs] + " · HRERA check pending"]), {text:inr(price) + " per sq ft", psf:[price, price]});
+  p.ready = +$("#pReady").value || 2030; p.progress = .04; p.mine = true;
+  PROJECTS.push(p); PRJ[p.id] = p; s.projects.push(p); addPin(s, p, s.projects.length - 1);
+  toast(name + " is on the map"); switchTab("explore"); openProject(p.id);
+});
+
+/* ---------- construction sites (built only when zoomed in, animated only while on screen) ---------- */
+const SITE = {
+  pad:new THREE.BoxGeometry(.46,.006,.32), floor:new THREE.BoxGeometry(.11,.016,.11), pole:new THREE.BoxGeometry(.004,1,.004),
+  mast:new THREE.BoxGeometry(.012,.44,.012), jib:new THREE.BoxGeometry(.3,.01,.01), counter:new THREE.BoxGeometry(.04,.03,.03), cable:new THREE.BoxGeometry(.003,1,.003), load:new THREE.BoxGeometry(.05,.012,.05),
+  body:new THREE.CylinderGeometry(.009,.011,.026,8), head:new THREE.SphereGeometry(.009,10,8), hat:new THREE.SphereGeometry(.011,10,6,0,Math.PI*2,0,Math.PI/2), limb:new THREE.BoxGeometry(.004,.02,.004), crate:new THREE.BoxGeometry(.014,.01,.014),
+  truck:new THREE.BoxGeometry(.07,.03,.035), cab:new THREE.BoxGeometry(.024,.034,.035), wheel:new THREE.CylinderGeometry(.008,.008,.04,10), pile:new THREE.BoxGeometry(.06,.018,.04), fence:new THREE.BoxGeometry(1,.014,.003)
+};
+SITE.pole.translate(0,.5,0); SITE.cable.translate(0,-.5,0); SITE.wheel.rotateX(Math.PI/2);
+MAT.siteFloor = new THREE.MeshLambertMaterial({color:0xd9d5cc}); MAT.siteNew = new THREE.MeshLambertMaterial({color:0xc9b48f});
+MAT.sitePad = new THREE.MeshLambertMaterial({color:0xb9a98c}); MAT.steel = new THREE.MeshLambertMaterial({color:0x8d949a}); MAT.fence = new THREE.MeshLambertMaterial({color:0x4d8f6a});
+MAT.crane = new THREE.MeshLambertMaterial({color:0xe0a526}); MAT.skin = new THREE.MeshLambertMaterial({color:0xb98a63}); MAT.pants = new THREE.MeshLambertMaterial({color:0x39424e});
+MAT.vests = [0xe8632b, 0x3f6f8f, 0xd9c22e, 0xe8632b, 0x4d8f6a, 0xd9c22e, 0x3f6f8f].map(c => new THREE.MeshLambertMaterial({color:c}));
+MAT.truck = new THREE.MeshLambertMaterial({color:0xf2f2ee}); MAT.cab = new THREE.MeshLambertMaterial({color:0xc94f3a}); MAT.tyre = new THREE.MeshLambertMaterial({color:0x26292c});
+PROJECTS.forEach(p => { if (p.status !== "Ready"){ p.progress = p.progress || .12 + hashN("pr" + p.id, 70) / 100; p.ready = p.ready || 2027 + hashN("y" + p.id, 4); } });
+function makeWorker(i){
+  const w = new THREE.Group(), M = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); w.add(o); return o; };
+  const legL = M(SITE.limb, MAT.pants, -.004, .01, 0), legR = M(SITE.limb, MAT.pants, .004, .01, 0);
+  M(SITE.body, MAT.vests[i % MAT.vests.length], 0, .033, 0); M(SITE.head, MAT.skin, 0, .054, 0); M(SITE.hat, MAT.crane, 0, .058, 0);
+  const arm = M(SITE.limb, MAT.skin, .012, .036, 0), arm2 = M(SITE.limb, MAT.skin, -.012, .036, 0);
+  w.userData = {legL, legR, arm, arm2}; return w;
+}
+function makeSite(p){
+  const s = SEC[p.sector], pin = p.meshes[0], g = new THREE.Group(), add = (geo, mat, x, y, z, parent) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); (parent || g).add(o); return o; };
+  g.position.set(pin.position.x + .2, 0, pin.position.z + .04);
+  add(SITE.pad, MAT.sitePad, -.03, .004, 0).receiveShadow = true;
+  [[-.03,-.16,.46,0],[-.03,.16,.46,0],[-.26,0,.32,1],[.2,0,.32,1]].forEach(([x,z,len,rot]) => { const f = add(SITE.fence, MAT.fence, x, .012, z); f.scale.x = len; if (rot) f.rotation.y = Math.PI/2; });
+  const floors = []; for (let i = 0; i < 14; i++){ const f = add(SITE.floor, MAT.siteFloor, 0, .008 + i * .02, 0); f.castShadow = true; floors.push(f); }
+  const poles = [[-.062,-.062],[.062,-.062],[-.062,.062],[.062,.062],[0,-.062],[0,.062]].map(([x,z]) => add(SITE.pole, MAT.steel, x, 0, z));
+  add(SITE.mast, MAT.crane, .1, .22, -.06);
+  const jib = new THREE.Group(); jib.position.set(.1, .44, -.06); add(SITE.jib, MAT.crane, -.09, 0, 0, jib); add(SITE.counter, MAT.crane, .07, -.01, 0, jib);
+  const cable = add(SITE.cable, MAT.steel, -.117, 0, 0, jib), load = add(SITE.load, MAT.siteNew, -.117, 0, 0, jib); g.add(jib);
+  add(SITE.pile, MAT.siteNew, -.17, .012, .1); add(SITE.pile, MAT.steel, -.2, .012, -.09);
+  const truck = new THREE.Group(); add(SITE.truck, MAT.truck, 0, .03, 0, truck); add(SITE.cab, MAT.cab, .048, .03, 0, truck); [[-.02],[.045]].forEach(([x]) => add(SITE.wheel, MAT.tyre, x, .009, 0, truck)); g.add(truck);
+  const workers = [
+    {a:[-.15,.09], b:[-.07,.04], sp:.9, carry:true}, {a:[-.16,.11], b:[-.065,-.02], sp:.7, carry:true}, {a:[-.19,-.08], b:[-.07,-.05], sp:.8, carry:true},
+    {a:[-.22,-.12], b:[.14,-.12], sp:.35}, {a:[.05,.11], b:[-.1,.13], sp:.5},
+    {top:[-.025,.02]}, {top:[.03,-.015]}, {wave:[.13,-.02]}
+  ].map((d, i) => { const w = makeWorker(i); if (d.carry){ const c = new THREE.Mesh(SITE.crate, MAT.siteNew); c.position.set(0, .04, .014); w.add(c); d.crate = c; } g.add(w); d.w = w; d.ph = i * 1.7; return d; });
+  s.group.add(g);
+  const lbl = addLabel("metro-lbl", "<i style=\"background:#e0a526\"></i>" + p.name + " · keys around " + p.ready, 0, 0, 0, () => p.site && p.site.g.visible);
+  p.site = {g, floors, poles, jib, cable, load, truck, workers, lbl, off:hashN(p.id, 1000) / 100};
+}
+const vSite = new THREE.Vector3(), lerp = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+function animateSites(t){
+  const close = cam.radius < 8.5;
+  PROJECTS.forEach(p => {
+    if (p.status === "Ready" || !p.meshes || !p.meshes[0]) return;
+    const s = SEC[p.sector];
+    const near = close && Math.hypot(s.label[0] - cam.target.x, s.label[1] - cam.target.z) < cam.radius * .7;
+    if (!near){ if (p.site) p.site.g.visible = false; return; }
+    if (!p.site) makeSite(p);
+    const S = p.site; S.g.visible = true;
+    const N = S.floors.length, built = Math.max(1, Math.min(N - 2, Math.round(p.progress * N)));
+    const T2 = t * .3 + S.off, cyc = T2 % 1, top = built + Math.floor(T2) % (N - built), topY = top * .02;
+    S.floors.forEach((f, i) => { f.visible = i < top || (i === top && cyc > .62); f.material = i === top ? MAT.siteNew : MAT.siteFloor; f.scale.y = i === top ? lerp(.1, 1, (cyc - .62) / .18) : 1; });
+    S.poles.forEach(o => o.scale.y = topY + .035);
+    const A = .54, B = A - 1.5, hi = .44 - topY - .09; let ang, drop;
+    if (cyc < .35){ ang = B; drop = lerp(.42, hi, cyc / .35); }
+    else if (cyc < .6){ ang = lerp(B, A, (cyc - .35) / .25); drop = hi; }
+    else if (cyc < .8){ ang = A; drop = lerp(hi, .44 - topY - .03, (cyc - .6) / .2); }
+    else { ang = lerp(A, B, (cyc - .8) / .2); drop = lerp(.44 - topY - .03, .3, (cyc - .8) / .2); }
+    S.jib.rotation.y = ang; S.cable.scale.y = drop; S.load.position.y = -drop; S.load.visible = cyc < .8;
+    const tc = (t * .12 + S.off) % 1, tx = tc < .3 ? lerp(-.5, -.17, tc / .3) : tc < .7 ? -.17 : lerp(-.17, -.5, (tc - .7) / .3);
+    S.truck.position.set(tx, 0, .135); S.truck.visible = tx > -.47;
+    S.workers.forEach(d => {
+      const w = d.w, u = w.userData, k = t * 9 + d.ph;
+      if (d.a){
+        const ph = (t * d.sp * .5 + d.ph) % 2, f = ph < 1 ? ph : 2 - ph, dir = ph < 1 ? 1 : -1, dx = (d.b[0] - d.a[0]) * dir, dz = (d.b[1] - d.a[1]) * dir;
+        w.position.set(lerp(d.a[0], d.b[0], f), Math.abs(Math.sin(k)) * .003, lerp(d.a[1], d.b[1], f)); w.rotation.y = Math.atan2(dx, dz);
+        u.legL.rotation.x = Math.sin(k) * .7; u.legR.rotation.x = -Math.sin(k) * .7; u.arm.rotation.x = -Math.sin(k) * .5; u.arm2.rotation.x = Math.sin(k) * .5;
+        if (d.crate) d.crate.visible = dir > 0;
+      } else if (d.top){
+        w.position.set(d.top[0], topY - .004, d.top[1]); w.rotation.y = d.ph; u.arm.rotation.x = -1.2 + Math.sin(k * 1.4) * .9;
+      } else { w.position.set(d.wave[0], 0, d.wave[1]); w.rotation.y = -1.2; u.arm.rotation.z = -2.2 + Math.sin(k * .6) * .5; }
+    });
+    S.g.getWorldPosition(vSite); S.lbl.x = vSite.x; S.lbl.y = vSite.y + .56; S.lbl.z = vSite.z;
+  });
+}
+
+function renderSaved(){
+  const items = [...state.saved], ps = items.filter(x => x.startsWith("p:")).map(x => PRJ[x.slice(2)]).filter(Boolean), ls = items.filter(x => x.startsWith("l:")).map(x => LST[x.slice(2)]).filter(Boolean);
+  $("#view-saved").innerHTML = '<h1>Saved</h1><p class="lead">Projects and flats you\'re keeping an eye on.</p>' +
+    (ps.length || ls.length ? (ps.length ? '<h3 class="sec-title">Projects</h3><div class="list">' + ps.map(projectCard).join("") + '</div>' : '') + (ls.length ? '<h3 class="sec-title">Owner listings</h3><div class="list">' + ls.map(listingCard).join("") + '</div>' : '') : '<div class="empty">Nothing saved yet. Tap the heart on any project or listing to keep it here.</div>');
+}
+function renderVisits(){
+  $("#view-visits").innerHTML = '<h1>Visits</h1><p class="lead">Site visits you\'ve requested. Each goes straight to the builder or the owner.</p>' +
+    (state.visits.length ? '<div class="list">' + state.visits.map(v => '<div class="card"><div class="row"><span class="t">' + v.p.name + '</span>' + (v.status === "accepted" ? '<span class="chip good">Confirmed</span>' : v.status === "moved" ? '<span class="chip acc">New time offered</span>' : '<span class="chip warn">Awaiting confirmation</span>') + '</div><div class="m">' + v.day + ' at ' + v.slot + ' · Sector ' + v.p.sector + '</div><div class="m">Host: ' + (v.p.dev ? DEVS[v.p.dev] : v.p.host) + (v.guide ? ' · Guide: ' + v.guide : ' · going alone') + '</div></div>').join("") + '</div>' : '<div class="empty">No visits yet. Open a project and tap Book a site visit.</div>');
+}
+
+/* ---------- search ---------- */
+const q = $("#q"), results = $("#results");
+q.addEventListener("input", () => {
+  const raw = q.value.trim().toLowerCase(), s = raw.replace(/^(sector|sec)\s*/, "");
+  if (!raw){ results.hidden = true; return; }
+  const out = [];
+  SECTORS.filter(x => x.id.toLowerCase() === s || x.id.toLowerCase().startsWith(s) && /^\d/.test(s)).slice(0,4).forEach(x => out.push(["sector", x.id, "Sector " + x.id, CORR[x.corr]]));
+  Object.entries(DEVS).filter(([k, n]) => n.toLowerCase().includes(raw)).slice(0,2).forEach(([k, n]) => out.push(["dev", k, n, "Developer"]));
+  PROJECTS.filter(p => p.name.toLowerCase().includes(raw)).slice(0,4).forEach(p => out.push(["project", p.id, p.name, DEVS[p.dev] + " · Sec " + p.sector]));
+  Object.entries(CORR).filter(([k, n]) => n.toLowerCase().includes(raw)).slice(0,2).forEach(([k, n]) => out.push(["corridor", k, n, "Corridor"]));
+  results.innerHTML = out.length ? out.slice(0,7).map(r => '<button data-act="' + r[0] + '" data-id="' + r[1] + '"><span>' + r[2] + '</span><small>' + r[3] + '</small></button>').join("") : '<button disabled><span>No match</span><small>Try 103, DLF or Lamborghini</small></button>';
+  results.insertAdjacentHTML("afterbegin", '<button data-act="ask" data-id="' + esc(q.value.trim()) + '"><span>Ask: ' + esc(q.value.trim()) + '</span><small>Enter</small></button>');
+  results.hidden = false;
+});
+q.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); runAsk(q.value); } });
+results.addEventListener("click", () => { results.hidden = true; q.value = ""; q.blur(); });
+document.addEventListener("pointerdown", e => {
+  if (!e.target.closest(".search")) results.hidden = true;
+  if (!e.target.closest(".sundial") && !e.target.closest('[data-act="showmap"]')){ $("#sunPanel").hidden = true; $("#sunBtn").setAttribute("aria-expanded","false"); }
+});
+
+/* ---------- controls ---------- */
+$("#metric").addEventListener("click", e => {
+  const b = e.target.closest("button[data-metric]"); if (!b) return;
+  state.metric = b.dataset.metric === "price" ? state.priceMode : b.dataset.metric;
+  $$("#metric button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  $("#dests").hidden = state.metric !== "commute";
+  colorSectors();
+});
+$("#dests").addEventListener("click", e => {
+  const b = e.target.closest("button[data-dest]"); if (!b) return;
+  state.dest = b.dataset.dest; $$("#dests button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); colorSectors();
+});
+$("#sunBtn").addEventListener("click", () => { const p = $("#sunPanel"); p.hidden = !p.hidden; $("#sunBtn").setAttribute("aria-expanded", String(!p.hidden)); });
+$("#season").addEventListener("click", e => { const b = e.target.closest("button[data-season]"); if (!b) return; state.season = b.dataset.season; $$("#season button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); updateSun(); colorSectors(); });
+document.addEventListener("change", e => { if (e.target.id === "devAs"){ state.devAs = e.target.value; setDev(state.devAs); render(); badges(); } });
+$("#hour").addEventListener("input", e => { state.hour = +e.target.value; updateSun(); });
+$("#smog").addEventListener("change", e => { state.smog = e.target.checked; updateSun(); });
+const mq = window.matchMedia("(prefers-color-scheme: dark)");
+const onTheme = () => { applyTheme(); updateSun(); };
+mq.addEventListener ? mq.addEventListener("change", onTheme) : mq.addListener(onTheme);
+new MutationObserver(onTheme).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+
+/* ---------- boot ---------- */
+new ResizeObserver(resize).observe(mapEl); resize();
+requestAnimationFrame(frame);
+fetch("geo.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(build).catch(err => { $("#loading").textContent = "Couldn't load the map data. Reload the page to try again."; console.error(err); });
+})();
+</script>
+<div id="installTip" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99;background:#1B2220;color:#E6EBE7;border:1px solid #2C3532;border-radius:16px;padding:12px 14px;font:13.5px/1.45 system-ui,sans-serif;display:flex;gap:10px;align-items:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.4)"><span style="flex:1">Install Seedha: tap <b>Share</b> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M12 3v12M8 7l4-4 4 4M5 11v9h14v-9"/></svg> below, then <b>Add to Home Screen</b>.</span><button id="installTipX" aria-label="Close" style="background:none;border:0;color:#A2ACA7;font-size:20px;line-height:1;padding:0 4px">×</button></div>
+<script>
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+(function(){
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+  let seen = false; try { seen = localStorage.getItem("seedha-install-tip") === "1"; } catch(e) {}
+  if (!ios || standalone || seen) return;
+  const tip = document.getElementById("installTip"); setTimeout(() => tip.hidden = false, 2500);
+  document.getElementById("installTipX").onclick = () => { tip.hidden = true; try { localStorage.setItem("seedha-install-tip", "1"); } catch(e) {} };
+})();
+</script></body></html>
